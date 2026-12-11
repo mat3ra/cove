@@ -1,5 +1,5 @@
+import { DropResult } from "@hello-pangea/dnd";
 import { useState } from "react";
-import { DropResult } from "react-beautiful-dnd";
 
 const reorder = (list: string[], startIndex: number, endIndex: number): string[] => {
     const result = Array.from(list);
