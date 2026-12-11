@@ -16,7 +16,7 @@ type BasicSelectProps = {
     onChange: (newValue: string) => void;
     label: string;
     labelAsPlaceholder?: boolean;
-    renderMenuItemContent?: (value: AvailableValue) => JSX.Element;
+    renderMenuItemContent?: (value: AvailableValue) => React.JSX.Element;
 };
 
 export default function BasicSelect({

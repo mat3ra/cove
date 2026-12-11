@@ -41,6 +41,9 @@ export interface CodeMirrorState {
     content: string;
     checks?: ConsistencyCheck[];
     isEditing: boolean;
+    // The props last seen, so a prop change is told apart from a local edit.
+    contentFromProps?: string;
+    checksFromProps?: ConsistencyCheck[];
 }
 
 // TODO: add `StatefulEntityMixin` to update the state of content and checks
@@ -68,23 +71,29 @@ class CodeMirror extends React.Component<CodeMirrorProps, CodeMirrorState> {
             content: props.content || "",
             checks: props.checks,
             isEditing: false,
+            contentFromProps: props.content,
+            checksFromProps: props.checks,
         };
         this.extensions = this.createExtensions();
         this.extensionsInputs = [props.language, props.completions, props.checks];
         this.handleContentChange = this.handleContentChange.bind(this);
     }
 
-    UNSAFE_componentWillReceiveProps(nextProps: CodeMirrorProps) {
-        const { content, checks } = this.props;
-        const { isEditing } = this.state;
-        const update = {};
-        if (!isEditing && nextProps.content !== content) {
-            Object.assign(update, { content: nextProps.content || "" });
+    // A new `content` prop replaces the text unless the user is editing; new `checks` always apply.
+    static getDerivedStateFromProps(
+        props: CodeMirrorProps,
+        state: CodeMirrorState,
+    ): Partial<CodeMirrorState> | null {
+        const update: Partial<CodeMirrorState> = {};
+        if (props.content !== state.contentFromProps) {
+            update.contentFromProps = props.content;
+            if (!state.isEditing) update.content = props.content || "";
         }
-        if (nextProps.checks !== checks) {
-            Object.assign(update, { checks: nextProps.checks });
+        if (props.checks !== state.checksFromProps) {
+            update.checksFromProps = props.checks;
+            update.checks = props.checks;
         }
-        this.setState(update);
+        return update;
     }
 
     shouldComponentUpdate(
