@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-props-no-spreading */
+import { Draggable } from "@hello-pangea/dnd";
 import Grid from "@mui/material/Unstable_Grid2";
 import React from "react";
-import { Draggable } from "react-beautiful-dnd";
 
 interface Props {
     draggableId: string;
