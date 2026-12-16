@@ -186,7 +186,7 @@ function DialogDemo() {
 function TextEditorDemo() {
     const [editable, setEditable] = useState(true);
     const [descriptionObject, setDescriptionObject] = useState({
-        value: "# Silicon\n\nThe band gap is $E_g = 1.12$ eV.",
+        value: "# Silicon\n\nThe band gap is $$E_g = 1.12$$ eV.\n\n$$math\nE_g = E_c - E_v\n$$",
     });
 
     return (
