@@ -44,7 +44,7 @@ export const StyledPopover = styled(Popover)(() => ({
         flexDirection: "column",
         padding: 10,
 
-        ".MuiTextField-root": {
+        ".MuiPickersTextField-root": {
             marginTop: 15,
         },
 
@@ -55,12 +55,10 @@ export const StyledPopover = styled(Popover)(() => ({
 }));
 
 export const StyledDatePicker = styled(MuiDatePicker)(() => ({
-    ".MuiInputBase-root": {
-        fieldset: {
-            border: "none",
-            borderRadius: 0,
-            borderBottom: "1px solid rgba(0, 0, 0, 0.42)",
-        },
+    ".MuiPickersOutlinedInput-notchedOutline": {
+        border: "none",
+        borderRadius: 0,
+        borderBottom: "1px solid rgba(0, 0, 0, 0.42)",
     },
 }));
 
