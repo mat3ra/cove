@@ -1,5 +1,5 @@
 import { DragDropContext, Droppable, OnDragEndResponder } from "@hello-pangea/dnd";
-import Grid from "@mui/material/Unstable_Grid2";
+import Grid from "@mui/material/Grid";
 import React from "react";
 
 interface Props {

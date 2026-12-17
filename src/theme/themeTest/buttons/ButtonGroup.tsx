@@ -18,7 +18,13 @@ export function ButtonGroupTest() {
                 <React.Fragment key={size}>
                     <Typography variant="body2">{size}</Typography>
                     {variants.map((variant) => (
-                        <Stack direction="row" spacing={2} alignItems="center" key={variant}>
+                        <Stack
+                            direction="row"
+                            spacing={2}
+                            key={variant}
+                            sx={{
+                                alignItems: "center",
+                            }}>
                             <Typography variant="caption">{variant}</Typography>
                             <ButtonGroup variant={variant} size={size}>
                                 <Button>One</Button>

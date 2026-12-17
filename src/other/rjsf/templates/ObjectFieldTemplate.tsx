@@ -3,6 +3,7 @@
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import {
+    buttonId,
     canExpand,
     descriptionId,
     FormContextType,
@@ -49,10 +50,10 @@ export default function ObjectFieldTemplate<
         disabled,
         readonly,
         uiSchema,
-        idSchema,
+        fieldPathId,
         schema,
         formData,
-        onAddClick,
+        onAddProperty,
         registry,
     } = props;
 
@@ -75,7 +76,7 @@ export default function ObjectFieldTemplate<
         <Box className="ObjectFieldTemplate">
             {description && (
                 <DescriptionFieldTemplate
-                    id={descriptionId<T>(idSchema)}
+                    id={descriptionId(fieldPathId)}
                     description={description}
                     schema={schema}
                     uiSchema={uiSchema}
@@ -90,22 +91,28 @@ export default function ObjectFieldTemplate<
                         element.content
                     ) : (
                         <Grid
-                            item
-                            xs={12}
-                            sm={hasInnerObjects ? 12 : 4}
                             // md={4}
                             key={index}
-                            style={{ marginBottom: "10px" }}>
+                            style={{ marginBottom: "10px" }}
+                            size={{
+                                xs: 12,
+                                sm: hasInnerObjects ? 12 : 4,
+                            }}>
                             {element.content}
                         </Grid>
                     );
                 })}
                 {canExpand<T, S, F>(schema, uiSchema, formData) && (
-                    <Grid container justifyContent="flex-end">
-                        <Grid item>
+                    <Grid
+                        container
+                        sx={{
+                            justifyContent: "flex-end",
+                        }}>
+                        <Grid>
                             <AddButton
-                                className="object-property-expand"
-                                onClick={onAddClick(schema)}
+                                id={buttonId(fieldPathId, "add")}
+                                className="rjsf-object-property-expand"
+                                onClick={onAddProperty}
                                 disabled={disabled || readonly}
                                 uiSchema={uiSchema}
                                 registry={registry}

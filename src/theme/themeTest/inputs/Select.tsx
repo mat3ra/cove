@@ -48,7 +48,13 @@ export function SelectTest() {
     return (
         <TestComponentContainer title="Select">
             {sizes.map((size) => (
-                <Stack direction="row" spacing={2} alignItems="center" key={size}>
+                <Stack
+                    direction="row"
+                    spacing={2}
+                    key={size}
+                    sx={{
+                        alignItems: "center",
+                    }}>
                     <Typography variant="caption">{size}</Typography>
                     <FormControl size={size}>
                         <InputLabel id="select-small-label">Age</InputLabel>
@@ -79,7 +85,13 @@ export function SelectTest() {
                             size={size}
                             input={<OutlinedInput id="select-multiselect-chip" label="Chip" />}
                             renderValue={(selected) => (
-                                <Stack direction="row" useFlexGap flexWrap="wrap" gap={0.5}>
+                                <Stack
+                                    direction="row"
+                                    useFlexGap
+                                    sx={{
+                                        flexWrap: "wrap",
+                                        gap: 0.5,
+                                    }}>
                                     {selected.map((value) => (
                                         <Chip key={value} label={value} />
                                     ))}

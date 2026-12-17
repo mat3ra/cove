@@ -379,9 +379,17 @@ export const GALLERY: GalleryEntry[] = [
         render: () => (
             <Stack direction="row" spacing={3}>
                 {ICON_NAMES.map((name) => (
-                    <Box key={name} textAlign="center">
+                    <Box
+                        key={name}
+                        sx={{
+                            textAlign: "center",
+                        }}>
                         <IconByName name={name} fontSize="large" />
-                        <Typography variant="caption" display="block">
+                        <Typography
+                            variant="caption"
+                            sx={{
+                                display: "block",
+                            }}>
                             {name}
                         </Typography>
                     </Box>
