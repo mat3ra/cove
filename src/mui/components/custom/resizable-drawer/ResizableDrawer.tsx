@@ -183,9 +183,7 @@ export default function ResizableDrawer({
             onClose={onClose}
             slotProps={{
                 paper: drawerPaperProps,
-
                 transition: {
-                    direction: "up",
                     timeout: TRANSITION_DURATION,
                     in: true,
                     appear: true,
