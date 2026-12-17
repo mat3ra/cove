@@ -57,7 +57,9 @@ export default function BasicSelect({
             fullWidth
             select
             size="small"
-            InputLabelProps={inputLabelProps}>
+            slotProps={{
+                inputLabel: inputLabelProps,
+            }}>
             {optionsList}
         </TextField>
     );

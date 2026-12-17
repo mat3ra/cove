@@ -4,8 +4,8 @@ import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
 import {
-    ArrayFieldTemplateItemType,
     ArrayFieldTemplateProps,
+    buttonId,
     FormContextType,
     getTemplate,
     getUiOptions,
@@ -22,7 +22,7 @@ export default function ArrayFieldTemplate<
     const {
         canAdd,
         disabled,
-        idSchema,
+        fieldPathId,
         uiSchema,
         items,
         onAddClick,
@@ -35,11 +35,6 @@ export default function ArrayFieldTemplate<
     const uiOptions = getUiOptions<T, S, F>(uiSchema);
     const ArrayFieldDescriptionTemplate = getTemplate<"ArrayFieldDescriptionTemplate", T, S, F>(
         "ArrayFieldDescriptionTemplate",
-        registry,
-        uiOptions,
-    );
-    const ArrayFieldItemTemplate = getTemplate<"ArrayFieldItemTemplate", T, S, F>(
-        "ArrayFieldItemTemplate",
         registry,
         uiOptions,
     );
@@ -56,7 +51,7 @@ export default function ArrayFieldTemplate<
     return (
         <Stack spacing={1} className="ArrayFieldTemplate">
             <ArrayFieldTitleTemplate
-                idSchema={idSchema}
+                fieldPathId={fieldPathId}
                 title={uiOptions.title || title}
                 schema={schema}
                 uiSchema={uiSchema}
@@ -64,7 +59,7 @@ export default function ArrayFieldTemplate<
                 registry={registry}
             />
             <ArrayFieldDescriptionTemplate
-                idSchema={idSchema}
+                fieldPathId={fieldPathId}
                 description={uiOptions.description || schema.description}
                 schema={schema}
                 uiSchema={uiSchema}
@@ -73,18 +68,24 @@ export default function ArrayFieldTemplate<
 
             {items ? (
                 <Stack spacing={1} className="ArrayFieldTemplate-items">
-                    {items.map(({ key, ...itemProps }: ArrayFieldTemplateItemType<T, S, F>) => (
-                        <ArrayFieldItemTemplate key={key} {...itemProps} />
-                    ))}
+                    {items}
                 </Stack>
             ) : null}
 
             {canAdd && (
-                <Grid container justifyContent="flex-end">
-                    <Grid item>
-                        <Box mt={2}>
+                <Grid
+                    container
+                    sx={{
+                        justifyContent: "flex-end",
+                    }}>
+                    <Grid>
+                        <Box
+                            sx={{
+                                mt: 2,
+                            }}>
                             <AddButton
-                                className="array-item-add"
+                                id={buttonId(fieldPathId, "add")}
+                                className="rjsf-array-item-add"
                                 onClick={onAddClick}
                                 disabled={disabled || readonly}
                                 uiSchema={uiSchema}

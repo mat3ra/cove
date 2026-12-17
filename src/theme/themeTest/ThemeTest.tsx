@@ -19,7 +19,11 @@ export default function ThemeTest({ theme = oldLightMaterialUITheme }: { theme?:
     return (
         <ThemeProvider theme={theme}>
             <Box>
-                <Stack spacing={2} m={2}>
+                <Stack
+                    spacing={2}
+                    sx={{
+                        m: 2,
+                    }}>
                     <ButtonTest />
                     <IconButtonTest />
                     <ButtonGroupTest />

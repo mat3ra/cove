@@ -25,7 +25,6 @@
  * ```
  */
 
-import LoadingButton from "@mui/lab/LoadingButton";
 import Button from "@mui/material/Button";
 import ButtonGroup from "@mui/material/ButtonGroup";
 import Menu from "@mui/material/Menu";
@@ -91,7 +90,7 @@ function ButtonMultiSelect({
     return (
         <>
             <ButtonGroup variant="contained" size={size} sx={{ height: "fit-content" }}>
-                <LoadingButton
+                <Button
                     id={id}
                     ref={mainButtonRef}
                     size={size}
@@ -106,7 +105,7 @@ function ButtonMultiSelect({
                     ) : (
                         selectedOption.label
                     )}
-                </LoadingButton>
+                </Button>
                 <Button onClick={handleExpandClick} size={size}>
                     <IconByName name="shapes.arrow.dropdown" fontSize={size} />
                 </Button>

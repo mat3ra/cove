@@ -5,7 +5,11 @@ import React from "react";
 export function StackObjectFieldTemplate(props: ObjectFieldTemplateProps) {
     const { properties } = props;
     return (
-        <Stack width="100%" spacing={2}>
+        <Stack
+            spacing={2}
+            sx={{
+                width: "100%",
+            }}>
             {properties.map((element) => element?.content)}
         </Stack>
     );

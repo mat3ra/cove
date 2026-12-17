@@ -131,7 +131,12 @@ export default function GalleryApp() {
                         <Typography variant="h5">{selected.name}</Typography>
                         <Chip size="small" label={selected.category} />
                     </Box>
-                    <Typography variant="caption" color="text.secondary" gutterBottom>
+                    <Typography
+                        variant="caption"
+                        gutterBottom
+                        sx={{
+                            color: "text.secondary",
+                        }}>
                         {selected.source}
                     </Typography>
                     <Paper variant="outlined" sx={{ mt: 1.5, p: 3 }}>
