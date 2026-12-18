@@ -183,9 +183,7 @@ export default function ResizableDrawer({
             onClose={onClose}
             slotProps={{
                 paper: drawerPaperProps,
-
                 transition: {
-                    direction: "up",
                     timeout: TRANSITION_DURATION,
                     in: true,
                     appear: true,
@@ -206,7 +204,13 @@ export default function ResizableDrawer({
                     onClick={minimize}
                     sx={{ cursor: "pointer" }}
                 />
-                <CloseIcon fontSize="large" onClick={onClose} sx={{ cursor: "pointer" }} />
+                <CloseIcon
+                    id={drawerProps.id ? `${drawerProps.id}-close-button` : undefined}
+                    aria-label="Close"
+                    fontSize="large"
+                    onClick={onClose}
+                    sx={{ cursor: "pointer" }}
+                />
             </Box>
             <StyledBox
                 sx={{
