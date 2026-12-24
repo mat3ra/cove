@@ -4,6 +4,7 @@ import { Palette, PaletteColor, Theme } from "@mui/material/styles";
 declare module "@mui/material/styles" {
     interface Theme {
         iconDefaultFontSize: number;
+        inputMinWidth: string;
     }
 
     interface Palette {

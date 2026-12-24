@@ -16,7 +16,7 @@ type BasicSelectProps = {
     onChange: (newValue: string) => void;
     label: string;
     labelAsPlaceholder?: boolean;
-    renderMenuItemContent?: (value: AvailableValue) => JSX.Element;
+    renderMenuItemContent?: (value: AvailableValue) => React.JSX.Element;
 };
 
 export default function BasicSelect({
@@ -57,7 +57,9 @@ export default function BasicSelect({
             fullWidth
             select
             size="small"
-            InputLabelProps={inputLabelProps}>
+            slotProps={{
+                inputLabel: inputLabelProps,
+            }}>
             {optionsList}
         </TextField>
     );

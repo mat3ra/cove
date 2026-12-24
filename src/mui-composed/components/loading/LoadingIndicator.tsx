@@ -22,10 +22,10 @@ export function LoadingIndicator({
 
     return (
         <Box
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
             sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
                 width: "100%",
                 height: included ? "100%" : "100vh",
                 minHeight: included ? 100 : "100vh",

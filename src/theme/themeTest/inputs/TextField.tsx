@@ -14,11 +14,13 @@ export function TextFieldTest() {
                 <Stack
                     spacing={2}
                     direction="row"
-                    alignItems="center"
                     component="form"
                     noValidate
                     autoComplete="off"
-                    key={size}>
+                    key={size}
+                    sx={{
+                        alignItems: "center",
+                    }}>
                     <Typography variant="caption">{size}</Typography>
                     {variants.map((variant) => (
                         <TextField label={variant} variant={variant} size={size} key={variant} />

@@ -1,4 +1,4 @@
-import createSvgIcon from "@mui/icons-material/utils/createSvgIcon";
+import { createSvgIcon } from "@mui/material/utils";
 import React from "react";
 
 export default createSvgIcon(
