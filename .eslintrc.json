@@ -1,11 +1,50 @@
 {
-    "extends": [
-        "@exabyte-io/eslint-config"
-    ],
+    "extends": ["@exabyte-io/eslint-config"],
     "rules": {
         "no-restricted-exports": "off"
     },
-    "ignorePatterns": [
-        "dist/"
+    "ignorePatterns": ["dist/"],
+    "overrides": [
+        {
+            "files": [
+                "src/mui-composed/components/entity-explorer/**",
+                "src/standalone/entity-explorer/**"
+            ],
+            "rules": {
+                "@typescript-eslint/no-unused-vars": [
+                    "warn",
+                    {
+                        "varsIgnorePattern": "^_",
+                        "argsIgnorePattern": "^_"
+                    }
+                ],
+                "@typescript-eslint/no-use-before-define": [
+                    "error",
+                    {
+                        "functions": false
+                    }
+                ],
+                "no-restricted-syntax": [
+                    "error",
+                    {
+                        "selector": "Program > :matches(FunctionDeclaration[id.name=/^[A-Z]/], ExportNamedDeclaration[declaration.type='FunctionDeclaration'][declaration.id.name=/^[A-Z]/]) ~ :matches(FunctionDeclaration[id.name=/^[A-Z]/], ExportNamedDeclaration[declaration.type='FunctionDeclaration'][declaration.id.name=/^[A-Z]/])",
+                        "message": "One component per file, named after it."
+                    }
+                ],
+                "react/jsx-props-no-spreading": "off"
+            }
+        },
+        {
+            "files": ["cypress/**", "cypress.config.ts", "src/standalone/**"],
+            "rules": {
+                "import/no-extraneous-dependencies": [
+                    "error",
+                    {
+                        "devDependencies": true
+                    }
+                ],
+                "react/jsx-props-no-spreading": "off"
+            }
+        }
     ]
 }

@@ -1,0 +1,117 @@
+/** The suggestions of the "Pro" editor, from https://www.mongodb.com/docs/v4.2/reference/operator/query/ */
+export const MONGO_OPERATORS = [
+    {
+        label: '"$eq"',
+        type: "keyword",
+        apply: '"$eq": "#{1}"',
+        detail: "Matches values that are equal to a specified value.",
+    },
+    {
+        label: '"$gt"',
+        type: "keyword",
+        apply: '"$gt": #{1}',
+        detail: "Matches values that are greater than a specified value.",
+    },
+    {
+        label: '"$gte"',
+        type: "keyword",
+        apply: '"$gte": #{1}',
+        detail: "Matches values that are greater than or equal to a specified value.",
+    },
+    {
+        label: '"$in"',
+        type: "keyword",
+        apply: '"$in": [#{1}]',
+        detail: "Matches any of the values specified in an array.",
+    },
+    {
+        label: '"$lt"',
+        type: "keyword",
+        apply: '"$lt": #{1}',
+        detail: "Matches values that are less than a specified value.",
+    },
+    {
+        label: '"$lte"',
+        type: "keyword",
+        apply: '"$lte": #{1}',
+        detail: "Matches values that are less than or equal to a specified value.",
+    },
+    {
+        label: '"$ne"',
+        type: "keyword",
+        apply: '"$ne": "#{1}"',
+        detail: "Matches all values that are not equal to a specified value.",
+    },
+    {
+        label: '"$nin"',
+        type: "keyword",
+        apply: '"$nin": [#{1}]',
+        detail: "Matches none of the values specified in an array.",
+    },
+    {
+        label: '"$and"',
+        type: "keyword",
+        apply: '"$and": [#{1}]',
+        detail: "Joins query clauses with a logical AND returns all documents that match the conditions of both clauses.",
+    },
+    {
+        label: '"$not"',
+        type: "keyword",
+        apply: '"$not": {#{1}}',
+        detail: "Inverts the effect of a query expression and returns documents that do not match the query expression.",
+    },
+    {
+        label: '"$nor"',
+        type: "keyword",
+        apply: '"$nor": [#{1}]',
+        detail: "Joins query clauses with a logical NOR returns all documents that fail to match both clauses.",
+    },
+    {
+        label: '"$or"',
+        type: "keyword",
+        apply: '"$or": [#{1}]',
+        detail: "Joins query clauses with a logical OR returns all documents that match the conditions of either clause.",
+    },
+    {
+        label: '"$exists"',
+        type: "keyword",
+        apply: '"$exists": true',
+        detail: "Matches documents that have the specified field.",
+    },
+    {
+        label: '"$type"',
+        type: "keyword",
+        apply: '"$type": "#{1}"',
+        detail: "Selects documents if a field is of the specified type.",
+    },
+    {
+        label: '"$regex"',
+        type: "keyword",
+        apply: '"$regex": "#{1}"',
+        detail: "Selects documents where values match a specified regular expression.",
+    },
+    {
+        label: '"$text"',
+        type: "keyword",
+        apply: '"$text": "#{1}"',
+        detail: "Performs text search.",
+    },
+    {
+        label: '"$where"',
+        type: "keyword",
+        apply: '"$where": "#{1}"',
+        detail: "Matches documents that satisfy a JavaScript expression.",
+    },
+    {
+        label: '"$elemMatch"',
+        type: "keyword",
+        apply: '"$elemMatch": {#{1}}',
+        detail: "Selects documents if element in the array field matches all the specified $elemMatch conditions.",
+    },
+    {
+        label: '"$size"',
+        type: "keyword",
+        apply: '"$size": #{1}',
+        detail: "Selects documents if the array field is a specified size.",
+    },
+];

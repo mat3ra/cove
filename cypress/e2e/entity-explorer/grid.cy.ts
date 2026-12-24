@@ -1,0 +1,126 @@
+import {
+    getHeader,
+    getRow,
+    getRowMenu,
+    openByName,
+    openPage,
+    openRowMenu,
+    setMode,
+    shouldShowCount,
+    shouldShowLastEvent,
+    toggleSlowServer,
+} from "./helpers";
+
+describe("EntityExplorer: rows and pages", () => {
+    beforeEach(openPage);
+
+    it("shows the rows, with the text or the component of each column", () => {
+        cy.get(".MuiDataGrid-row").should("have.length", 10);
+        getRow("Silicon").within(() => {
+            cy.get('[data-field="formula"]').should("have.text", "Si");
+            cy.get('[data-field="tags"] .MuiChip-root').should("have.length", 2);
+        });
+        getHeader("Formula").should("exist");
+        getHeader("ID").should("not.exist");
+    });
+
+    it("says that there are no rows, by the entity's name", () => {
+        cy.get("#quick-search-autocomplete").type("no such material");
+        cy.contains("No Materials Yet").should("be.visible");
+    });
+
+    it("marks the drafts", () => {
+        getRow("Gold").should("have.class", "draft-row");
+        getRow("Silicon").should("not.have.class", "draft-row");
+    });
+
+    it("sorts by a sortable column only, from the first page", () => {
+        cy.get('[aria-label="Go to next page"]').click();
+        shouldShowCount("11–20 of 20");
+
+        getHeader("Name").click();
+        shouldShowCount("1–10 of 20");
+        cy.get(".MuiDataGrid-row").eq(2).should("contain.text", "Aluminum");
+        getHeader("Name").click();
+        cy.get(".MuiDataGrid-row").eq(2).should("contain.text", "Tungsten diselenide");
+
+        getHeader("Formula").click();
+        getHeader("Formula").should("have.attr", "aria-sort", "none");
+        getHeader("Name").should("have.attr", "aria-sort", "descending");
+    });
+
+    it("goes through the pages and changes their size", () => {
+        cy.get('[aria-label="Go to next page"]').click();
+        shouldShowCount("11–20 of 20");
+        getRow("Sodium chloride").should("exist");
+        getRow("Silicon").should("not.exist");
+
+        cy.get('.MuiTablePagination-root [role="combobox"]').click();
+        cy.get('[role="option"][data-value="20"]').click();
+        shouldShowCount("1–20 of 20");
+        cy.get(".MuiDataGrid-row").should("have.length", 20);
+    });
+
+    it("stays on the saved page while its rows are loading", () => {
+        cy.get('[aria-label="Go to next page"]').click();
+        shouldShowCount("11–20 of 20");
+
+        // The server answers when the clock goes on.
+        cy.clock();
+        cy.reload();
+        shouldShowCount("11–20 of more than 20");
+        cy.tick(1000);
+        shouldShowCount("11–20 of 20");
+        getRow("Sodium chloride").should("exist");
+    });
+
+    it("shows that the rows are loading", () => {
+        cy.get(".explorer-loader").should("not.exist");
+        toggleSlowServer();
+        cy.get('[aria-label="Go to next page"]').click();
+        cy.get(".explorer-loader").should("be.visible");
+        getRow("Sodium chloride").should("exist");
+        cy.get(".explorer-loader").should("not.exist");
+    });
+
+    it("opens a row on a click", () => {
+        getRow("Graphene").find('[data-field="formula"]').click();
+        shouldShowLastEvent("Opened: Graphene");
+    });
+
+    it("expands and collapses a row with its document", () => {
+        openRowMenu("Silicon");
+        getRowMenu().contains("Expand").click();
+        cy.get('[data-tid="json-viewer-material-1"]').should("contain.text", "formula");
+
+        openRowMenu("Silicon");
+        getRowMenu().contains("Collapse").click();
+        cy.get('[data-tid="json-viewer-material-1"]').should("not.exist");
+    });
+});
+
+describe("EntityExplorer: less than everything", () => {
+    beforeEach(openPage);
+
+    it("has exactly the fixed columns, without the toolbar and the actions", () => {
+        setMode("fixed");
+
+        cy.get("#quick-search, #datagrid-toolbar").should("not.exist");
+        cy.get(".MuiDataGrid-columnHeader").should("have.length", 2);
+        getHeader("Name").should("exist");
+        getHeader("Created").should("exist");
+        getRow("Silicon").rightclick();
+        getRowMenu().should("not.exist");
+    });
+
+    it("shows only the rows in a preview, and opens the ones that are not sets", () => {
+        setMode("preview");
+
+        cy.get("#quick-search, #datagrid-toolbar, .MuiTablePagination-root").should("not.exist");
+        openByName("Oxides");
+        openByName("Silicon");
+        shouldShowLastEvent("Opened: Silicon");
+        // The header and 5 rows.
+        cy.get(".explorer-height-controller").invoke("outerHeight").should("equal", 259);
+    });
+});
