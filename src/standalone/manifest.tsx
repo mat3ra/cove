@@ -25,6 +25,7 @@ import DroppableGrid from "../mui-composed/components/grid/DroppableGrid";
 import useDndOrderState from "../mui-composed/components/grid/useDndOrderState";
 import { LoadingIndicator } from "../mui-composed/components/loading/LoadingIndicator";
 import { showErrorAlert, showSuccessAlert } from "../other/alerts";
+import CodeMirror from "../other/codemirror/CodeMirror";
 import JSONViewer from "../other/object-viewer/json-viewer/JSONViewer";
 import PlainTextViewer from "../other/object-viewer/plain-text-viewer/PlainTextViewer";
 import TextEditor from "../other/text-editor/TextEditor";
@@ -82,9 +83,9 @@ function RadioGroupDemo() {
             label="Precision"
             value={value}
             items={[
-                { label: "Low", value: "low" },
-                { label: "Medium", value: "medium" },
-                { label: "High", value: "high" },
+                { id: "precision-low", label: "Low", value: "low" },
+                { id: "precision-medium", label: "Medium", value: "medium" },
+                { id: "precision-high", label: "High", value: "high" },
             ]}
             onChange={(_event, newValue) => setValue(newValue)}
         />
@@ -228,6 +229,26 @@ function AlertsDemo() {
                 <Button onClick={() => showErrorAlert("Job failed to submit")}>Error</Button>
             </Stack>
         </AlertProvider>
+    );
+}
+
+const CODE_MIRROR_INITIAL_CONTENT = "&CONTROL\n    calculation = 'scf'\n/\n";
+
+function CodeMirrorDemo() {
+    const [content, setContent] = useState(CODE_MIRROR_INITIAL_CONTENT);
+    return (
+        <Stack spacing={1}>
+            <Button onClick={() => setContent(CODE_MIRROR_INITIAL_CONTENT)}>Reset</Button>
+            <CodeMirror
+                content={content}
+                updateContent={setContent}
+                options={{ lineNumbers: true }}
+                language="fortran"
+            />
+            <Typography variant="caption" id="code-mirror-saved-content">
+                {content}
+            </Typography>
+        </Stack>
     );
 }
 
@@ -427,6 +448,12 @@ export const GALLERY: GalleryEntry[] = [
         name: "TextEditor",
         source: "src/other/text-editor/TextEditor.tsx",
         render: () => <TextEditorDemo />,
+    },
+    {
+        category: "Other",
+        name: "CodeMirror",
+        source: "src/other/codemirror/CodeMirror.tsx",
+        render: () => <CodeMirrorDemo />,
     },
     {
         category: "Other",
