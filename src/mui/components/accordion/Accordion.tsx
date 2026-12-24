@@ -2,35 +2,32 @@
 /* eslint-disable react/prop-types */
 import MuiAccordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
-import MuiAccordionSummary from "@mui/material/AccordionSummary";
+import MuiAccordionSummary, { accordionSummaryClasses } from "@mui/material/AccordionSummary";
 import Divider from "@mui/material/Divider";
+import { styled } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
-import { withStyles } from "@mui/styles";
 import React, { SyntheticEvent, useEffect, useState } from "react";
 
 import IconByName from "../icon/IconByName";
 
 // deletes header animation in accordion
-const AccordionSummary = withStyles({
-    root: {
+const AccordionSummary = styled(MuiAccordionSummary)({
+    minHeight: "48px",
+    margin: "0",
+    [`&.${accordionSummaryClasses.expanded}`]: {
         minHeight: "48px",
         margin: "0",
-        "&$expanded": {
-            minHeight: "48px",
-            margin: "0",
-        },
     },
-    content: {
+    [`& .${accordionSummaryClasses.content}`]: {
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
         margin: "0",
-        "&$expanded": {
+        [`&.${accordionSummaryClasses.expanded}`]: {
             margin: "0",
         },
     },
-    expanded: {},
-})(MuiAccordionSummary);
+});
 
 export interface AccordionProps {
     hideExpandIcon?: boolean;
