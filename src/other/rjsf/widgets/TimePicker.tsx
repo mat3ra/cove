@@ -35,8 +35,10 @@ export default function TimePicker(props: WidgetWithInfoPopoverProps) {
                 <InfoPopover title={infoPopover?.title} iconSize="small">
                     <Typography
                         variant="body2"
-                        pb={2}
                         dangerouslySetInnerHTML={{ __html: infoPopover?.content || "" }}
+                        sx={{
+                            pb: 2,
+                        }}
                     />
                 </InfoPopover>
             </PositionInfoPopover>

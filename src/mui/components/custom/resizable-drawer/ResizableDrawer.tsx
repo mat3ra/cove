@@ -181,14 +181,21 @@ export default function ResizableDrawer({
             variant="persistent"
             anchor="bottom"
             onClose={onClose}
-            SlideProps={{
-                direction: "up",
-                timeout: TRANSITION_DURATION,
-                in: true,
-                appear: true,
-            }}
-            PaperProps={drawerPaperProps}>
-            <Box display="flex" justifyContent="right">
+            slotProps={{
+                paper: drawerPaperProps,
+
+                transition: {
+                    direction: "up",
+                    timeout: TRANSITION_DURATION,
+                    in: true,
+                    appear: true,
+                },
+            }}>
+            <Box
+                sx={{
+                    display: "flex",
+                    justifyContent: "right",
+                }}>
                 <KeyboardArrowUpIcon
                     fontSize="large"
                     onClick={maximize}

@@ -69,7 +69,7 @@ export default function SelectComponent({
                 <InputLabel
                     id={`${id}-label`}
                     sx={{ fontSize }}
-                    size={size === "small" ? size : "normal"}>
+                    size={size === "small" ? "small" : "medium"}>
                     {label}
                 </InputLabel>
             ) : null}
