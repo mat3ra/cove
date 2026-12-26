@@ -78,15 +78,14 @@
         "react-draggable": "^4.4.6",
         "react-full-screen": "^1.1.1",
         "react-json-view": "^1.21.3",
-        "typescript": "^4.9.5",
         "underscore.string": "^3.3.6"
     },
     "devDependencies": {
         "@emotion/react": "^11.14.0",
         "@emotion/styled": "^11.14.1",
-        "@mat3ra/code": "2026.11.26-0",
+        "@mat3ra/code": "https://github.com/mat3ra/code/releases/download/wip-b2a82e7/code.tgz",
         "@mat3ra/eslint-config": "^2026.7.12-0",
-        "@mat3ra/esse": "2026.12.22-0",
+        "@mat3ra/esse": "https://github.com/mat3ra/esse/releases/download/wip-dc7acf8/esse.tgz",
         "@mui/icons-material": "^5.16.14",
         "@mui/lab": "^5.0.0-alpha.175",
         "@mui/material": "^5.16.14",
@@ -125,6 +124,7 @@
         "react-dom": "^17.0.2",
         "react-json-view": "^1.21.3",
         "tsx": "^4.23.0",
+        "typescript": "^5.9.3",
         "underscore": "^1.13.7",
         "vite": "^5.4.0"
     },
