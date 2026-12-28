@@ -6,16 +6,13 @@ import {
     CheckCell,
     ChipsCell,
     LabelCell,
+    nameColumn,
 } from "../../../mui-composed/components/entity-explorer";
 import type { Material, MaterialSet } from "../server/materials";
 
 export const COLUMNS: ExplorerColumn<Material, MaterialSet>[] = [
     {
-        id: "name",
-        title: "Name",
-        isSortable: true,
-        isPinned: true,
-        value: ({ name }) => name,
+        ...nameColumn,
         set: {
             value: ({ name }) => name,
             render: ({ name }) => (
@@ -25,7 +22,6 @@ export const COLUMNS: ExplorerColumn<Material, MaterialSet>[] = [
                 </>
             ),
         },
-        back: { value: () => ".." },
     },
     { id: "formula", title: "Formula", value: ({ formula }) => formula },
     {
@@ -51,7 +47,7 @@ export const COLUMNS: ExplorerColumn<Material, MaterialSet>[] = [
     {
         id: "createdAt",
         title: "Created",
-        isSortable: true,
+        sortBy: "createdAt",
         value: ({ createdAt }) => createdAt.slice(0, 10),
     },
     { id: "id", title: "ID", isHidden: true, value: ({ id }) => id },

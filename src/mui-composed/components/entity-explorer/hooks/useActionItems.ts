@@ -1,5 +1,6 @@
 import { type ReactNode, useMemo, useState } from "react";
 
+import type { ActionItem } from "../actions/GridActionsContext";
 import type { ToolItem } from "../header/ToolButtons";
 import type {
     ExplorerAction,
@@ -9,7 +10,6 @@ import type {
     ExplorerSet,
     ExplorerTool,
 } from "../types";
-import type { ActionItem } from "./gridActions";
 
 const DEFAULT_PLACES: ExplorerActionPlace[] = ["menu"];
 

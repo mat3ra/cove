@@ -5,7 +5,7 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import React, { type ReactNode, type SubmitEvent, useState } from "react";
 
-import { useGridActions } from "../actions/gridActions";
+import { useGridActions } from "../hooks/useGridActions";
 
 interface FormDialogProps {
     /** Also the prefix of the buttons' ids. */

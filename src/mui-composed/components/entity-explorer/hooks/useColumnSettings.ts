@@ -6,9 +6,8 @@ import {
 } from "@mui/x-data-grid-premium";
 import { useMemo, useState } from "react";
 
+import { ACTIONS_FIELD } from "../columns/gridColumns";
 import type { ExplorerColumn, ExplorerColumnSettings, SavedColumns } from "../types";
-
-export const ACTIONS_FIELD = "actions";
 
 export interface GridSettings {
     visible: GridColumnVisibilityModel;

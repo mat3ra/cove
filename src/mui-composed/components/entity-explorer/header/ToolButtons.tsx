@@ -1,7 +1,7 @@
 import React from "react";
 
 import Dropdown from "../../../../mui/components/dropdown";
-import type { ActionItem } from "../actions/gridActions";
+import type { ActionItem } from "../actions/GridActionsContext";
 import { ToolButton } from "../common/ToolButton";
 import { ToolIcon } from "../common/ToolIcon";
 import type { ExplorerTool } from "../types";

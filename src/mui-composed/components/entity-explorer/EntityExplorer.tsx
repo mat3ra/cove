@@ -5,13 +5,13 @@ import type { DataGridPremiumProps, GridRowParams, GridSortModel } from "@mui/x-
 import React, { type MouseEvent, Suspense, useMemo, useState } from "react";
 
 import { showErrorAlert } from "../../../other/alerts";
-import { useActionItems } from "./actions/actionItems";
-import { GridActionsContext } from "./actions/gridActions";
+import { GridActionsContext } from "./actions/GridActionsContext";
 import { type GridRow, BACK_ROW, isBackRow } from "./columns/gridColumns";
-import { useColumnProps } from "./columns/useColumnProps";
 import { ExplorerGrid } from "./grid/ExplorerGrid";
-import { useGridSelection } from "./grid/gridSelection";
 import { ExplorerHeader } from "./header/ExplorerHeader";
+import { useActionItems } from "./hooks/useActionItems";
+import { useColumnProps } from "./hooks/useColumnProps";
+import { useGridSelection } from "./hooks/useGridSelection";
 import { getRowDetailsHeight, RowDetails } from "./rows/RowDetails";
 import { type MenuPosition, RowMenu } from "./rows/RowMenu";
 import { getSetActions, getSetTools } from "./sets/setActions";

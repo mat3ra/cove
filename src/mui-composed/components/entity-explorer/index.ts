@@ -5,6 +5,7 @@ export { ChipsCell } from "./cells/ChipsCell";
 export { EntityIcon } from "./cells/EntityIcon";
 export { LabelCell } from "./cells/LabelCell";
 export { LinkCell } from "./cells/LinkCell";
+export { iconColumn, nameColumn } from "./columns/entityColumns";
 export { EntityExplorer } from "./EntityExplorer";
 export { EntityExplorerPreview } from "./EntityExplorerPreview";
 export { DEFAULT_STATE, getSearchSelectors } from "./state";
@@ -21,6 +22,7 @@ export type {
     ExplorerRow,
     ExplorerSavedSearches,
     ExplorerSearch,
+    ExplorerSet,
     ExplorerSets,
     ExplorerState,
     ExplorerTool,

@@ -1,7 +1,7 @@
 import { useGridApiRef } from "@mui/x-data-grid-premium";
 import { useCallback, useEffect, useRef } from "react";
 
-import type { GridSettings } from "./columnSettings";
+import type { GridSettings } from "./useColumnSettings";
 
 interface AutosizeParams {
     isLoading: boolean;

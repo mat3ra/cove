@@ -5,8 +5,8 @@ import Tooltip from "@mui/material/Tooltip";
 import { ColumnsPanelTrigger, Toolbar } from "@mui/x-data-grid-premium";
 import React from "react";
 
-import { useGridActions } from "../actions/gridActions";
 import { ToolIcon } from "../common/ToolIcon";
+import { useGridActions } from "../hooks/useGridActions";
 import { ExportButton } from "./ExportButton";
 import { SelectionActions } from "./SelectionActions";
 

@@ -1,10 +1,10 @@
 import type { DataGridPremiumProps, GridColumnVisibilityModel } from "@mui/x-data-grid-premium";
 import { useMemo } from "react";
 
+import { getGridColumns } from "../columns/gridColumns";
 import type { ExplorerColumn, ExplorerColumnSettings, ExplorerSet } from "../types";
-import { useColumnSettings } from "./columnSettings";
-import { getGridColumns } from "./gridColumns";
 import { useAutosize } from "./useAutosize";
+import { useColumnSettings } from "./useColumnSettings";
 
 interface ColumnPropsParams<Entity extends object, EntitySet extends ExplorerSet> {
     columns: ExplorerColumn<Entity, EntitySet>[];

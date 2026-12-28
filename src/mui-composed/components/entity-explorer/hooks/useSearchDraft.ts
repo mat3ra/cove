@@ -2,8 +2,8 @@ import { useState } from "react";
 import type { RuleGroupType } from "react-querybuilder";
 
 import { showErrorAlert } from "../../../../other/alerts";
+import { buildSelector, getEmptyQuery } from "../search/fields";
 import type { AdvancedSearch, ExplorerSearch } from "../types";
-import { buildSelector, getEmptyQuery } from "./fields";
 
 export type SearchType = AdvancedSearch["type"];
 

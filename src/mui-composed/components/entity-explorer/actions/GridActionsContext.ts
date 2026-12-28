@@ -1,4 +1,4 @@
-import { type MouseEvent, createContext, use } from "react";
+import { type MouseEvent, createContext } from "react";
 
 import type { ExplorerActionPlace, ExplorerIcon } from "../types";
 
@@ -12,7 +12,7 @@ export interface ActionItem {
 }
 
 /** For the parts of the grid that MUI renders (the row actions, the toolbar) and the dialogs. */
-interface GridActions {
+export interface GridActions {
     entityName: string;
     getRowActions: (rowId: string, place: ExplorerActionPlace) => ActionItem[];
     openRowMenu: (event: MouseEvent<HTMLElement>, rowId: string) => void;
@@ -23,13 +23,3 @@ interface GridActions {
 }
 
 export const GridActionsContext = createContext<GridActions | undefined>(undefined);
-
-export function useGridActions(): GridActions {
-    const gridActions = use(GridActionsContext);
-
-    if (!gridActions) {
-        throw new Error("GridActionsContext is not provided");
-    }
-
-    return gridActions;
-}

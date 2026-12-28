@@ -4,8 +4,8 @@ import Typography from "@mui/material/Typography";
 import pluralize from "pluralize";
 import React from "react";
 
-import { useGridActions } from "../actions/gridActions";
 import { ToolButton } from "../common/ToolButton";
+import { useGridActions } from "../hooks/useGridActions";
 import { ToolbarActions } from "./ToolbarActions";
 
 export function SelectionActions() {

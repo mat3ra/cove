@@ -8,7 +8,8 @@ import React, { ReactNode } from "react";
 import { TextCell } from "../cells/TextCell";
 import { RowActions } from "../rows/RowActions";
 import type { ExplorerColumn, ExplorerRow, ExplorerSet } from "../types";
-import { ACTIONS_FIELD } from "./columnSettings";
+
+export const ACTIONS_FIELD = "actions";
 
 /** The ".." row that leads out of the open set. */
 interface BackRow {
@@ -73,7 +74,7 @@ function toGridColumn<Entity extends object, EntitySet extends ExplorerSet>(
     const {
         id,
         title,
-        isSortable = false,
+        sortBy,
         isHidden: _isHidden,
         isPinned: _isPinned,
         value: _value,
@@ -88,7 +89,7 @@ function toGridColumn<Entity extends object, EntitySet extends ExplorerSet>(
         ...(savedWidth ? { width: savedWidth } : {}),
         field: id,
         headerName: title,
-        sortable: isSortable,
+        sortable: Boolean(sortBy),
         valueGetter: (_unused, row) => getCellText(column, row),
         renderCell: ({ row }) =>
             renderCell(column, row) ?? <TextCell text={getCellText(column, row)} />,

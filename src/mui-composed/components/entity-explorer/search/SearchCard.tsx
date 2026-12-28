@@ -6,11 +6,11 @@ import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
 import React, { ReactNode } from "react";
 
+import type { SearchDraft, SearchType } from "../hooks/useSearchDraft";
 import type { ExplorerSearch } from "../types";
 import { toBuilderField } from "./fields";
 import { ProSearchEditor } from "./ProSearchEditor";
 import { SearchQueryBuilder } from "./query-builder/SearchQueryBuilder";
-import type { SearchDraft, SearchType } from "./useSearchDraft";
 
 /** What both editors, and all that opens them, get. */
 export interface SearchEditorProps {

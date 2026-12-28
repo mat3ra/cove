@@ -1,7 +1,7 @@
 import Button, { type ButtonProps } from "@mui/material/Button";
 import React from "react";
 
-import type { ActionItem } from "../actions/gridActions";
+import type { ActionItem } from "../actions/GridActionsContext";
 import { ToolIcon } from "./ToolIcon";
 
 export interface ToolButtonProps extends Pick<ButtonProps, "disabled" | "variant"> {

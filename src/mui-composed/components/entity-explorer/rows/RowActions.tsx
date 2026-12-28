@@ -4,7 +4,7 @@ import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import React from "react";
 
-import { useGridActions } from "../actions/gridActions";
+import { useGridActions } from "../hooks/useGridActions";
 
 /** Shown while the pointer is over the row, see `ExplorerGrid`. */
 export const ROW_BUTTONS_CLASS = "explorer-row-buttons";

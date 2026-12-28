@@ -60,7 +60,8 @@ export interface ExplorerColumn<Entity, EntitySet = ExplorerSet>
     /** Also the key in the saved columns: renaming it drops the column from them. */
     id: string;
     title: string;
-    isSortable?: boolean;
+    /** The field the list is sorted by. Without it the column is not sortable. */
+    sortBy?: string;
     /** Off until the user turns it on. */
     isHidden?: boolean;
     /** Pinned to the left until the user unpins it. */

@@ -3,10 +3,10 @@ import CleaningServicesIcon from "@mui/icons-material/CleaningServices";
 import TextField from "@mui/material/TextField";
 import React, { useState } from "react";
 
+import { useSearchDraft } from "../hooks/useSearchDraft";
 import type { SavedAdvancedSearch } from "../types";
 import { EditorButton } from "./EditorButton";
 import { type SearchEditorProps, SearchCard } from "./SearchCard";
-import { useSearchDraft } from "./useSearchDraft";
 
 interface SavedSearchEditorProps extends SearchEditorProps {
     onClose: () => void;

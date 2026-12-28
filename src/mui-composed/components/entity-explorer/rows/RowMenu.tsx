@@ -4,7 +4,7 @@ import MenuItem from "@mui/material/MenuItem";
 import Typography from "@mui/material/Typography";
 import React, { MouseEvent } from "react";
 
-import type { ActionItem } from "../actions/gridActions";
+import type { ActionItem } from "../actions/GridActionsContext";
 
 export interface MenuPosition {
     top: number;
