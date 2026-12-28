@@ -35,10 +35,19 @@ export type ExplorerRow<Entity extends object, EntitySet extends ExplorerSet> =
     | ExplorerEntityRow<Entity>
     | ExplorerSetRow<EntitySet>;
 
+/**
+ * What a cell holds (`value`) and how it looks (`render`).
+ * @example
+ * value: ({ tags }) => tags.join(", "),
+ * render: ({ tags }) => <ChipsCell items={tags} />,
+ */
 export interface ExplorerCell<Item> {
-    /** The text of the cell, also in the CSV export. */
+    /** The text of the cell: shown when there is no `render`, and what the exports contain. */
     value?: (item: Item) => string | undefined;
-    /** What the cell shows in place of the text. */
+    /**
+     * What the cell shows in place of the text: chips, a label, an icon. Define `value` too if the
+     * cell has a text, or it is empty in the exports.
+     */
     render?: (item: Item) => ReactNode;
 }
 
@@ -60,7 +69,10 @@ export interface ExplorerColumn<Entity, EntitySet = ExplorerSet>
     /** Also the key in the saved columns: renaming it drops the column from them. */
     id: string;
     title: string;
-    /** The field the list is sorted by. Without it the column is not sortable. */
+    /**
+     * The field the app sorts the list by, whatever `value` returns: the grid has only the loaded
+     * page. Without it the column is not sortable.
+     */
     sortBy?: string;
     /** Off until the user turns it on. */
     isHidden?: boolean;
