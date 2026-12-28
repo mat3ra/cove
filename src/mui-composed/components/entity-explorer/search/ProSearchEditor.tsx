@@ -31,7 +31,8 @@ export function ProSearchEditor({ entityName, jsonSchema, text, onChange }: ProS
             sx={{
                 my: 2,
                 backgroundColor: "rgba(0, 0, 0, 0.02)",
-                border: "1px solid rgba(0, 0, 0, 0.12)",
+                border: 1,
+                borderColor: "divider",
             }}>
             <CodeLine>const queryObject = </CodeLine>
             <Divider />

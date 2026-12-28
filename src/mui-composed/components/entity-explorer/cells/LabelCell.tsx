@@ -8,13 +8,7 @@ export function LabelCell({ text, color }: { text: string; color: ChipProps["col
             label={text}
             size="small"
             color={color}
-            sx={{
-                fontSize: "12px",
-                fontWeight: "bold",
-                minWidth: "27px",
-                minHeight: "27px",
-                color: color === "default" ? "text.primary" : "white",
-            }}
+            sx={{ fontWeight: "bold", minWidth: "27px", minHeight: "27px" }}
         />
     );
 }

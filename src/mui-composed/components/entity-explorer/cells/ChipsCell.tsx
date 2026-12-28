@@ -17,11 +17,7 @@ export function ChipsCell({ items = [], variant = "outlined" }: ChipsCellProps) 
                     label={item}
                     size="small"
                     variant={variant}
-                    sx={{
-                        fontSize: "12px",
-                        m: 0.3,
-                        ...(variant === "outlined" ? { borderRadius: 1 } : {}),
-                    }}
+                    sx={{ m: 0.3, ...(variant === "outlined" ? { borderRadius: 1 } : {}) }}
                 />
             ))}
         </Box>

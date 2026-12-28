@@ -21,10 +21,7 @@ export function RowActions({ rowId }: { rowId: string }) {
                 className={ROW_BUTTONS_CLASS}
                 sx={{ visibility: "hidden" }}>
                 {getRowActions(rowId, "row").map(({ id, label, icon: Icon, isRunning, run }) => (
-                    <Tooltip
-                        key={id}
-                        title={label}
-                        slotProps={{ tooltip: { sx: { fontSize: 10 } } }}>
+                    <Tooltip key={id} title={label}>
                         <span>
                             <IconButton
                                 size="large"

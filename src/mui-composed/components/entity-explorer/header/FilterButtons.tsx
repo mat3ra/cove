@@ -23,7 +23,6 @@ export function FilterButtons({ filters, activeIds, onChange }: FilterButtonsPro
                     aria-pressed={isActive}
                     variant={isActive ? "contained" : "outlined"}
                     color={isActive ? "primary" : "inherit"}
-                    sx={{ textTransform: "uppercase" }}
                     onClick={() =>
                         onChange(
                             isActive

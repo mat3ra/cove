@@ -23,7 +23,7 @@ export function EntityIcon({
                 position: "relative",
                 display: "flex",
                 alignItems: "center",
-                backgroundColor: "#eee",
+                backgroundColor: "grey.200",
                 borderRadius: "50%",
                 padding: 0.5,
             }}>

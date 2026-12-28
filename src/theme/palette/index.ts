@@ -37,7 +37,7 @@ const otherColorOptions = {
         main: "#D32F2F",
         dark: "#C62828",
         light: "#EF5350",
-        contrastText: "rgba(0, 0, 0, 0.23)",
+        contrastText: "#FFFFFF",
     },
     warning: {
         main: "#ED6C02",
@@ -49,7 +49,7 @@ const otherColorOptions = {
         main: "#0288D1",
         dark: "#01579B",
         light: "#03A9F4",
-        contrastText: "rgba(0, 0, 0, 0.23)",
+        contrastText: "#FFFFFF",
     },
 };
 const otherOptions = {
