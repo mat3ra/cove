@@ -26,6 +26,7 @@ export function EntityExplorer<Entity extends object, EntitySet extends Explorer
     onReload,
     onOpen,
     onError = alertError,
+    loadDetails,
     ...listProps
 }: EntityExplorerProps<Entity, EntitySet>) {
     const { rows, sets } = listProps;
@@ -36,7 +37,7 @@ export function EntityExplorer<Entity extends object, EntitySet extends Explorer
         isEnabled: allActions.some(({ places }) => places?.includes("selection")),
         canSelect: (row) => !isBackRow(row),
     });
-    const { detailProps, expand, collapse } = useRowDetails();
+    const { detailProps, expand, collapse } = useRowDetails({ rows, loadDetails });
     const [rowMenu, setRowMenu] = useState<{ rowId: string; position?: MenuPosition }>();
 
     const openRow = getRowOpener({

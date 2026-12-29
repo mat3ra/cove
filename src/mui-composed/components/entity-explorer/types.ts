@@ -74,6 +74,11 @@ export interface ExplorerColumn<Entity, EntitySet = ExplorerSet>
      * page. Without it the column is not sortable.
      */
     sortBy?: string;
+    /**
+     * The stored fields the cells read, those of a set too, as dotted paths: for an app that loads
+     * only the fields of its columns. The explorer itself does not use them.
+     */
+    fields?: string[];
     /** Off until the user turns it on. */
     isHidden?: boolean;
     /** Pinned to the left until the user unpins it. */
@@ -285,6 +290,11 @@ export interface SearchableListProps<Entity extends object, EntitySet extends Ex
     /** Turns on the search history, and saving of the advanced searches. */
     savedSearches?: ExplorerSavedSearches;
     columnSettings?: ExplorerColumnSettings;
+    /**
+     * Loads the whole document of a row when it is expanded, and again after `rows` have changed.
+     * Memoized, or a module-level function. Default: the row's own entity is shown.
+     */
+    loadDetails?: (rowId: string) => Promise<object>;
     /** An action has failed. Default: an alert with the message. */
     onError?: (error: unknown, message: string) => void;
 }

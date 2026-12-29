@@ -8,8 +8,17 @@ import {
     setMode,
     shouldShowCount,
     shouldShowLastEvent,
+    toggleFailingServer,
     toggleSlowServer,
 } from "./helpers";
+
+/** The expanded "Silicon". */
+const getDetails = () => cy.get('[data-tid="json-viewer-material-1"]');
+
+const runInMenu = (name: string, action: string) => {
+    openRowMenu(name);
+    getRowMenu().contains(action).click();
+};
 
 describe("EntityExplorer: rows and pages", () => {
     beforeEach(openPage);
@@ -89,13 +98,39 @@ describe("EntityExplorer: rows and pages", () => {
     });
 
     it("expands and collapses a row with its document", () => {
-        openRowMenu("Silicon");
-        getRowMenu().contains("Expand").click();
-        cy.get('[data-tid="json-viewer-material-1"]').should("contain.text", "formula");
+        runInMenu("Silicon", "Expand");
+        getDetails().should("contain.text", "formula");
 
-        openRowMenu("Silicon");
-        getRowMenu().contains("Collapse").click();
-        cy.get('[data-tid="json-viewer-material-1"]').should("not.exist");
+        runInMenu("Silicon", "Collapse");
+        getDetails().should("not.exist");
+    });
+
+    it("loads the whole document of an expanded row, again after a reload of the list", () => {
+        toggleSlowServer();
+        runInMenu("Silicon", "Expand");
+        getDetails().find('[role="progressbar"]').should("be.visible");
+        getDetails().should("contain.text", "Only in the whole document");
+        toggleSlowServer();
+
+        runInMenu("Silicon", "Collapse");
+        runInMenu("Silicon", "Expand");
+        getDetails().find('[role="progressbar"]').should("not.exist");
+        getDetails().should("contain.text", "Only in the whole document");
+
+        getRow("Graphene").find('button[aria-label="Copy"]').click({ force: true });
+        getRow("Graphene (copy)").should("exist");
+        getDetails().should("contain.text", "Only in the whole document");
+    });
+
+    it("shows in the row that its document has not loaded, and tries again", () => {
+        toggleFailingServer();
+        runInMenu("Silicon", "Expand");
+        getDetails().should("contain.text", "Failed to load");
+
+        toggleFailingServer();
+        runInMenu("Silicon", "Collapse");
+        runInMenu("Silicon", "Expand");
+        getDetails().should("contain.text", "Only in the whole document");
     });
 });
 

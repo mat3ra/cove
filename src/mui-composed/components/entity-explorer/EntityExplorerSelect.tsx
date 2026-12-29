@@ -17,11 +17,12 @@ const SELECT = { id: "selectItems", label: "Select", icon: LibraryAdd };
 export function EntityExplorerSelect<Entity extends object, EntitySet extends ExplorerSet>({
     onSelect,
     onError = alertError,
+    loadDetails,
     ...listProps
 }: EntityExplorerSelectProps<Entity, EntitySet>) {
     const { rows, sets } = listProps;
     const { toItem } = useActionRunner(onError);
-    const { detailProps } = useRowDetails();
+    const { detailProps } = useRowDetails({ rows, loadDetails });
     const selection = useGridSelection({
         rows,
         isEnabled: true,

@@ -45,6 +45,13 @@ export class MaterialServer {
         return { rows: rows.slice(page * pageSize, (page + 1) * pageSize), count: rows.length };
     }
 
+    /** The whole document of a material or a set, with what the list does not have. */
+    async show(id: string) {
+        await this.change();
+        const item = [...this.materials, ...this.sets].find((candidate) => candidate.id === id);
+        return { ...item, structure: "Only in the whole document" };
+    }
+
     /** The set and its parents, the set first. */
     getPath(setId?: string): MaterialSet[] {
         const set = this.sets.find(({ id }) => id === setId);
@@ -115,7 +122,7 @@ export class MaterialServer {
         );
     }
 
-    /** What any request that changes something waits for. */
+    /** What any request but the list waits for. */
     async change() {
         await this.respond();
 

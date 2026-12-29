@@ -29,7 +29,7 @@ const RESET_COLUMNS = {
 };
 
 interface SearchableGridProps<Entity extends object, EntitySet extends ExplorerSet>
-    extends SearchableListProps<Entity, EntitySet> {
+    extends Omit<SearchableListProps<Entity, EntitySet>, "loadDetails"> {
     onError: (error: unknown, message: string) => void;
     openRow: OpenRow;
     /** On the right above the grid. */

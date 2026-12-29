@@ -32,6 +32,7 @@ export const nameColumn: ExplorerColumn<{ name?: string }> = {
     hideable: false,
     isPinned: true,
     sortBy: "name",
+    fields: ["name"],
     cellClassName: "border-right",
     headerClassName: "border-right",
     value: ({ name }) => name,

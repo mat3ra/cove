@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import React, { type ReactNode, useMemo, useState } from "react";
+import React, { type ReactNode, useCallback, useMemo, useState } from "react";
 
 import {
     type ExplorerColumnSettings,
@@ -45,6 +45,7 @@ export function MaterialExplorer({ server, mode, onEvent }: MaterialExplorerProp
         lastRequest,
     } = useMaterialExplorer(server);
 
+    const loadDetails = useCallback((id: string) => server.show(id), [server]);
     const path = useMemo(() => server.getPath(setId), [server, setId]);
     const sets = { path, onOpen: openSet };
     const open = ({ name }: Material) => onEvent(`Opened: ${name}`);
@@ -57,6 +58,7 @@ export function MaterialExplorer({ server, mode, onEvent }: MaterialExplorerProp
         filters: FILTERS,
         search: SEARCH,
         savedSearches,
+        loadDetails,
         columnSettings: {
             saved: savedColumns,
             onSave: async (columns: ExplorerColumnSettings["saved"]) => {
