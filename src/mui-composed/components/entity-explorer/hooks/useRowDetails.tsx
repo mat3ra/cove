@@ -1,5 +1,5 @@
-import type { DataGridPremiumProps, GridRowParams } from "@mui/x-data-grid-premium";
-import React, { useCallback, useMemo, useState } from "react";
+import type { DataGridPremiumProps, GridApi, GridRowParams } from "@mui/x-data-grid-premium";
+import React, { type RefObject, useCallback, useMemo } from "react";
 
 import { type GridRow, isBackRow } from "../columns/gridColumns";
 import { DocumentViewer } from "../rows/DocumentViewer";
@@ -10,15 +10,17 @@ import type { ExplorerSet, SearchableListProps } from "../types";
 type LoadDetails = NonNullable<SearchableListProps<object, ExplorerSet>["loadDetails"]>;
 
 interface RowDetailsParams {
+    gridApiRef: RefObject<GridApi | null>;
     /** The loaded documents are kept until these change. */
     rows: object[];
     loadDetails?: LoadDetails;
 }
 
-/** The rows that are expanded, with their details below them. */
-export function useRowDetails({ rows, loadDetails }: RowDetailsParams) {
-    const [expandedIds, setExpandedIds] = useState<string[]>([]);
-
+/**
+ * The details below the expanded rows. The grid keeps which rows are expanded: as a prop of the grid,
+ * each change would render all of its cells.
+ */
+export function useRowDetails({ gridApiRef, rows, loadDetails }: RowDetailsParams) {
     const load = useMemo(
         () => (rows && loadDetails ? keepDocuments(loadDetails) : undefined),
         [rows, loadDetails],
@@ -42,16 +44,21 @@ export function useRowDetails({ rows, loadDetails }: RowDetailsParams) {
     const detailProps: Partial<DataGridPremiumProps> = {
         getDetailPanelContent: getRowDetails,
         getDetailPanelHeight: getRowDetailsHeight,
-        detailPanelExpandedRowIds: new Set(expandedIds),
-        onDetailPanelExpandedRowIdsChange: (ids) => setExpandedIds([...ids].map(String)),
     };
+
+    const setExpanded = useCallback(
+        (ids: string[], isExpanded: boolean) => {
+            const expandedIds = new Set(gridApiRef.current?.getExpandedDetailPanels());
+            ids.forEach((id) => (isExpanded ? expandedIds.add(id) : expandedIds.delete(id)));
+            gridApiRef.current?.setExpandedDetailPanels(expandedIds);
+        },
+        [gridApiRef],
+    );
 
     return {
         detailProps,
-        expand: (ids: string[]) =>
-            setExpandedIds((previous) => [...new Set([...previous, ...ids])]),
-        collapse: (ids: string[]) =>
-            setExpandedIds((previous) => previous.filter((id) => !ids.includes(id))),
+        expand: useCallback((ids: string[]) => setExpanded(ids, true), [setExpanded]),
+        collapse: useCallback((ids: string[]) => setExpanded(ids, false), [setExpanded]),
     };
 }
 

@@ -1,11 +1,12 @@
-import { useGridApiRef } from "@mui/x-data-grid-premium";
-import { useCallback, useEffect, useRef } from "react";
+import type { GridApi } from "@mui/x-data-grid-premium";
+import { type RefObject, useCallback, useEffect, useRef } from "react";
 
 import type { GridSettings } from "./useColumnSettings";
 
 const NO_SETTINGS: GridSettings = { visible: {}, pinned: {}, widths: {} };
 
 interface AutosizeParams {
+    gridApiRef: RefObject<GridApi | null>;
     isLoading: boolean;
     hasRows: boolean;
     /** Of the columns the user can set up. */
@@ -16,9 +17,13 @@ interface AutosizeParams {
  * Fits the columns to their content when the first rows arrive and when other columns are shown or
  * pinned. The widths the user has chosen stay.
  */
-export function useAutosize({ isLoading, hasRows, settings = NO_SETTINGS }: AutosizeParams) {
+export function useAutosize({
+    gridApiRef,
+    isLoading,
+    hasRows,
+    settings = NO_SETTINGS,
+}: AutosizeParams) {
     const { visible, pinned, widths } = settings;
-    const gridApiRef = useGridApiRef();
     const isFittedRef = useRef(false);
     const isFittingRef = useRef(false);
 
@@ -56,5 +61,5 @@ export function useAutosize({ isLoading, hasRows, settings = NO_SETTINGS }: Auto
     /** The grid reports the fitted widths as if the user had set them. */
     const getIsFitting = useCallback(() => isFittingRef.current, []);
 
-    return { gridApiRef, getIsFitting };
+    return { getIsFitting };
 }

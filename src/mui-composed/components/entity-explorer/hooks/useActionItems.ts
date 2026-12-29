@@ -1,4 +1,4 @@
-import { type ReactNode, useMemo, useState } from "react";
+import { type ReactNode, useCallback, useMemo, useState } from "react";
 
 import type { ToolItem } from "../header/ToolButtons";
 import type {
@@ -57,20 +57,26 @@ export function useActionItems<Entity extends object, EntitySet extends Explorer
                   ?.dialog?.(dialogRows, dialogContext);
     };
 
-    const getActions = (rows: ExplorerRow<Entity, EntitySet>[], place: ExplorerActionPlace) =>
-        actions.filter(
-            (action) =>
-                (action.places ?? DEFAULT_PLACES).includes(place) &&
-                rows.every((row) => isActionAvailable(action, row)),
-        );
+    const runAction = useCallback(
+        (action: ExplorerAction<Entity, EntitySet>, rows: ExplorerRow<Entity, EntitySet>[]) =>
+            action.run
+                ? action.run(rows, context)
+                : setOpenDialog({ actionId: action.id, rowIds: rows.map(({ id }) => id) }),
+        [context],
+    );
 
-    const runAction = (
-        action: ExplorerAction<Entity, EntitySet>,
-        rows: ExplorerRow<Entity, EntitySet>[],
-    ) =>
-        action.run
-            ? action.run(rows, context)
-            : setOpenDialog({ actionId: action.id, rowIds: rows.map(({ id }) => id) });
+    const getRowActions = useCallback(
+        (rowId: string, place: ExplorerActionPlace) => {
+            const rows = context.rows.filter(({ id }) => id === rowId);
+
+            return rows.length
+                ? getActions(actions, rows, place).map((action) =>
+                      toItem(action, () => runAction(action, rows)),
+                  )
+                : [];
+        },
+        [context.rows, actions, toItem, runAction],
+    );
 
     return {
         renderDialog,
@@ -83,16 +89,8 @@ export function useActionItems<Entity extends object, EntitySet extends Explorer
                 variant: tool.variant,
             }),
         ),
-        getRowActions: (rowId: string, place: ExplorerActionPlace) => {
-            const rows = context.rows.filter(({ id }) => id === rowId);
-
-            return rows.length
-                ? getActions(rows, place).map((action) =>
-                      toItem(action, () => runAction(action, rows)),
-                  )
-                : [];
-        },
-        selectionActions: getActions(selectedRows, "selection").map((action) =>
+        getRowActions,
+        selectionActions: getActions(actions, selectedRows, "selection").map((action) =>
             toItem(action, async () => {
                 await runAction(action, selectedRows);
 
@@ -102,6 +100,18 @@ export function useActionItems<Entity extends object, EntitySet extends Explorer
             }),
         ),
     };
+}
+
+function getActions<Entity extends object, EntitySet extends ExplorerSet>(
+    actions: ExplorerAction<Entity, EntitySet>[],
+    rows: ExplorerRow<Entity, EntitySet>[],
+    place: ExplorerActionPlace,
+) {
+    return actions.filter(
+        (action) =>
+            (action.places ?? DEFAULT_PLACES).includes(place) &&
+            rows.every((row) => isActionAvailable(action, row)),
+    );
 }
 
 function isActionAvailable<Entity extends object, EntitySet extends ExplorerSet>(

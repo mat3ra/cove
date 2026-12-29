@@ -1,7 +1,7 @@
 import Refresh from "@mui/icons-material/Refresh";
 import Save from "@mui/icons-material/Save";
-import type { DataGridPremiumProps } from "@mui/x-data-grid-premium";
-import React, { type ReactNode } from "react";
+import type { DataGridPremiumProps, GridApi } from "@mui/x-data-grid-premium";
+import React, { type ReactNode, type RefObject } from "react";
 
 import { type ActionItem, GridActionsContext } from "../actions/GridActionsContext";
 import { ExplorerHeader } from "../header/ExplorerHeader";
@@ -15,6 +15,8 @@ import type { ExplorerSet, SearchableListProps } from "../types";
 import { PagedGrid } from "./PagedGrid";
 
 const NO_ACTIONS: ActionItem[] = [];
+
+const SLOTS = { toolbar: GridToolbar };
 
 const SAVE_COLUMNS = {
     id: "save-explorer-settings",
@@ -30,6 +32,7 @@ const RESET_COLUMNS = {
 
 interface SearchableGridProps<Entity extends object, EntitySet extends ExplorerSet>
     extends Omit<SearchableListProps<Entity, EntitySet>, "loadDetails"> {
+    gridApiRef: RefObject<GridApi | null>;
     onError: (error: unknown, message: string) => void;
     openRow: OpenRow;
     /** On the right above the grid. */
@@ -46,6 +49,7 @@ interface SearchableGridProps<Entity extends object, EntitySet extends ExplorerS
 
 /** What `EntityExplorer` and `EntityExplorerSelect` share: the search, and columns the user can set up. */
 export function SearchableGrid<Entity extends object, EntitySet extends ExplorerSet>({
+    gridApiRef,
     entityName,
     rows,
     count,
@@ -71,6 +75,7 @@ export function SearchableGrid<Entity extends object, EntitySet extends Explorer
     const isInSet = Boolean(sets?.path.length);
     const { toItem } = useActionRunner(onError);
     const { columnProps, saveColumns, resetColumns } = useColumnProps({
+        gridApiRef,
         columns,
         columnSettings,
         isSelectable: selection.isEnabled,
@@ -122,7 +127,7 @@ export function SearchableGrid<Entity extends object, EntitySet extends Explorer
                     ...selection.gridProps,
                     ...gridProps,
                     showToolbar: true,
-                    slots: { toolbar: GridToolbar },
+                    slots: SLOTS,
                 }}
             />
             {children}

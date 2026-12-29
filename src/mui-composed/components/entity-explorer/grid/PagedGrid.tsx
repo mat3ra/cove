@@ -1,5 +1,10 @@
-import type { DataGridPremiumProps, GridSortModel } from "@mui/x-data-grid-premium";
-import React, { type ReactNode, useMemo } from "react";
+import type {
+    DataGridPremiumProps,
+    GridEventListener,
+    GridPaginationModel,
+    GridSortModel,
+} from "@mui/x-data-grid-premium";
+import React, { type ReactNode, useCallback, useMemo } from "react";
 
 import { type GridRow, BACK_ROW } from "../columns/gridColumns";
 import type { OpenRow } from "../rows/getRowOpener";
@@ -40,7 +45,23 @@ export function PagedGrid<Entity extends object, EntitySet extends ExplorerSet>(
         () => (isInSet ? [BACK_ROW, ...rows] : rows),
         [isInSet, rows],
     );
-    const sortModel = useMemo(() => toSortModel(state.sort), [state.sort]);
+    const { page, pageSize, sort } = state;
+    const paginationModel = useMemo(() => ({ page, pageSize }), [page, pageSize]);
+    const sortModel = useMemo(() => toSortModel(sort), [sort]);
+
+    const onPaginationModelChange = useCallback(
+        (model: GridPaginationModel) =>
+            onStateChange({ page: model.page, pageSize: model.pageSize }),
+        [onStateChange],
+    );
+    const onSortModelChange = useCallback(
+        (model: GridSortModel) => onStateChange({ page: 0, sort: toExplorerSort(model) }),
+        [onStateChange],
+    );
+    const onRowClick: GridEventListener<"rowClick"> = useCallback(
+        ({ row }, event) => openRow(row.id, event),
+        [openRow],
+    );
 
     return (
         <ExplorerGrid
@@ -50,17 +71,17 @@ export function PagedGrid<Entity extends object, EntitySet extends ExplorerSet>(
             header={header}
             rows={gridRows}
             // -1, unknown: with 0 the grid would leave the saved page before it is loaded.
-            rowCount={isLoading && !count && state.page > 0 ? -1 : count}
+            rowCount={isLoading && !count && page > 0 ? -1 : count}
             loading={isLoading}
             disableVirtualization={gridRows.length < VIRTUALIZED_ROW_COUNT}
             {...gridProps}
             pagination
             pageSizeOptions={PAGE_SIZES}
-            paginationModel={{ page: state.page, pageSize: state.pageSize }}
-            onPaginationModelChange={({ page, pageSize }) => onStateChange({ page, pageSize })}
+            paginationModel={paginationModel}
+            onPaginationModelChange={onPaginationModelChange}
             sortModel={sortModel}
-            onSortModelChange={(model) => onStateChange({ page: 0, sort: toExplorerSort(model) })}
-            onRowClick={({ row }, event) => openRow(row.id, event)}
+            onSortModelChange={onSortModelChange}
+            onRowClick={onRowClick}
         />
     );
 }

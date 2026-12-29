@@ -1,3 +1,4 @@
+import { useGridApiRef } from "@mui/x-data-grid-premium";
 import React, { useMemo } from "react";
 
 import { getGridColumns } from "./columns/gridColumns";
@@ -24,7 +25,9 @@ export function EntityExplorerFixed<Entity extends object, EntitySet extends Exp
     fixedRowCount,
 }: EntityExplorerFixedProps<Entity, EntitySet>) {
     const gridColumns = useMemo(() => getGridColumns(columns), [columns]);
-    const { gridApiRef } = useAutosize({
+    const gridApiRef = useGridApiRef();
+    useAutosize({
+        gridApiRef,
         isLoading,
         hasRows: rows.length > 0 || Boolean(sets?.path.length),
     });

@@ -3,7 +3,7 @@ import { type Theme, createTheme, ThemeProvider } from "@mui/material/styles";
 import { type DataGridPremiumProps, DataGridPremium } from "@mui/x-data-grid-premium";
 import type {} from "@mui/x-data-grid-premium/themeAugmentation";
 import pluralize from "pluralize";
-import React, { ReactNode } from "react";
+import React, { type ReactNode, useMemo } from "react";
 
 import { ROW_BUTTONS_CLASS } from "../rows/RowActions";
 
@@ -49,7 +49,10 @@ interface ExplorerGridProps extends DataGridPremiumProps {
     header?: ReactNode;
 }
 
-/** The grid with the look of the explorers. It keeps no state of its own. */
+/**
+ * The grid with the look of the explorers. It keeps no state of its own. Memoize what you pass: any
+ * prop that changes renders all the cells.
+ */
 export function ExplorerGrid({
     entityName,
     fixedRowCount,
@@ -58,6 +61,21 @@ export function ExplorerGrid({
     slotProps,
     ...gridProps
 }: ExplorerGridProps) {
+    const localeText = useMemo(
+        () => ({ noRowsLabel: `No ${pluralize(entityName)} Yet` }),
+        [entityName],
+    );
+    const allSlotProps = useMemo(
+        () => ({
+            columnsPanel: COLUMNS_PANEL_PROPS,
+            columnsManagement: COLUMNS_MANAGEMENT_PROPS,
+            loadingOverlay: { className: "explorer-loader" },
+            ...slotProps,
+            row: { style: { cursor: "pointer" }, ...slotProps?.row },
+        }),
+        [slotProps],
+    );
+
     return (
         <Box
             className={`explorer-${entityName.toLowerCase()}`}
@@ -83,16 +101,8 @@ export function ExplorerGrid({
                         density={density}
                         getRowHeight={getRowHeight}
                         getRowClassName={getRowClassName}
-                        localeText={{
-                            noRowsLabel: `No ${pluralize(entityName)} Yet`,
-                        }}
-                        slotProps={{
-                            columnsPanel: COLUMNS_PANEL_PROPS,
-                            columnsManagement: COLUMNS_MANAGEMENT_PROPS,
-                            loadingOverlay: { className: "explorer-loader" },
-                            ...slotProps,
-                            row: { style: { cursor: "pointer" }, ...slotProps?.row },
-                        }}
+                        localeText={localeText}
+                        slotProps={allSlotProps}
                         paginationMode="server"
                         sortingMode="server"
                         disableAggregation
