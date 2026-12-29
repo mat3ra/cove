@@ -7,10 +7,15 @@ export { LabelCell } from "./cells/LabelCell";
 export { LinkCell } from "./cells/LinkCell";
 export { iconColumn, nameColumn } from "./columns/entityColumns";
 export { EntityExplorer } from "./EntityExplorer";
+export { EntityExplorerFixed } from "./EntityExplorerFixed";
 export { EntityExplorerPreview } from "./EntityExplorerPreview";
+export { EntityExplorerSelect } from "./EntityExplorerSelect";
 export { DEFAULT_STATE, getSearchSelectors } from "./state";
 export type {
+    EntityExplorerFixedProps,
+    EntityExplorerPreviewProps,
     EntityExplorerProps,
+    EntityExplorerSelectProps,
     ExplorerAction,
     ExplorerActionContext,
     ExplorerActionOptions,
@@ -23,6 +28,7 @@ export type {
     ExplorerSavedSearches,
     ExplorerSearch,
     ExplorerSet,
+    ExplorerSetNavigation,
     ExplorerSets,
     ExplorerState,
     ExplorerTool,

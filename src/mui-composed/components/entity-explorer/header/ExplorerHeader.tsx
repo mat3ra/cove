@@ -1,8 +1,7 @@
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
-import React from "react";
+import React, { type ReactNode } from "react";
 
-import { type ToolButtonProps, ToolButton } from "../common/ToolButton";
 import { AdvancedSearchTools } from "../search/AdvancedSearchTools";
 import { QuickSearch } from "../search/quick-search/QuickSearch";
 import type {
@@ -12,7 +11,6 @@ import type {
     ExplorerState,
 } from "../types";
 import { FilterButtons } from "./FilterButtons";
-import { type ToolItem, ToolButtons } from "./ToolButtons";
 
 interface ExplorerHeaderProps {
     entityName: string;
@@ -21,14 +19,13 @@ interface ExplorerHeaderProps {
     filters: ExplorerFilter[];
     search?: ExplorerSearch;
     savedSearches?: ExplorerSavedSearches;
-    tools: ToolItem[];
-    /** The "Select" button of a choice. */
-    select?: ToolButtonProps;
+    /** The buttons on the right. */
+    children: ReactNode;
 }
 
 const GROUP_SX = { gap: 1, flexWrap: "wrap", alignItems: "center", flexGrow: 1 };
 
-/** The line above the grid: the search and the filters on the left, the tools on the right. */
+/** The line above the grid: the search and the filters on the left, the buttons on the right. */
 export function ExplorerHeader({
     entityName,
     state,
@@ -36,8 +33,7 @@ export function ExplorerHeader({
     filters,
     search,
     savedSearches,
-    tools,
-    select,
+    children,
 }: ExplorerHeaderProps) {
     return (
         <Box
@@ -65,8 +61,7 @@ export function ExplorerHeader({
                 ) : null}
             </Stack>
             <Stack direction="row" sx={{ ...GROUP_SX, justifyContent: "flex-end" }}>
-                <ToolButtons tools={tools} />
-                {select ? <ToolButton {...select} /> : null}
+                {children}
             </Stack>
         </Box>
     );

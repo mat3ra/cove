@@ -113,6 +113,19 @@ describe("EntityExplorer: less than everything", () => {
         getRowMenu().should("not.exist");
     });
 
+    it("opens the rows and the sets of a fixed list, and turns its pages", () => {
+        setMode("fixed");
+
+        openByName("Silicon");
+        shouldShowLastEvent("Opened: Silicon");
+        openByName("Oxides");
+        getRow("Perovskites").should("exist");
+        openByName("..");
+        getRow("Silicon").should("exist");
+        cy.get('[aria-label="Go to next page"]').click();
+        shouldShowCount("11–20 of 20");
+    });
+
     it("shows only the rows in a preview, and opens the ones that are not sets", () => {
         setMode("preview");
 

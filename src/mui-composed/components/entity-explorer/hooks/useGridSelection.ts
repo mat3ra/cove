@@ -28,6 +28,7 @@ export function useGridSelection<Entity extends object, EntitySet extends Explor
         : {};
 
     return {
+        isEnabled,
         gridProps,
         // Not all the selected ids: a row may have gone since.
         selectedRows: rows.filter(({ id }) => selectedIds.includes(id)),
@@ -38,3 +39,5 @@ export function useGridSelection<Entity extends object, EntitySet extends Explor
             ),
     };
 }
+
+export type GridSelection = ReturnType<typeof useGridSelection>;

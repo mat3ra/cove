@@ -1,4 +1,4 @@
-import type { DataGridPremiumProps, GridColumnVisibilityModel } from "@mui/x-data-grid-premium";
+import type { DataGridPremiumProps } from "@mui/x-data-grid-premium";
 import { useMemo } from "react";
 
 import { getGridColumns } from "../columns/gridColumns";
@@ -9,7 +9,6 @@ import { useColumnSettings } from "./useColumnSettings";
 interface ColumnPropsParams<Entity extends object, EntitySet extends ExplorerSet> {
     columns: ExplorerColumn<Entity, EntitySet>[];
     columnSettings?: ExplorerColumnSettings;
-    fixedColumns?: string[];
     isSelectable: boolean;
     hasActions: boolean;
     isLoading: boolean;
@@ -20,7 +19,6 @@ interface ColumnPropsParams<Entity extends object, EntitySet extends ExplorerSet
 export function useColumnProps<Entity extends object, EntitySet extends ExplorerSet>({
     columns,
     columnSettings = {},
-    fixedColumns,
     isSelectable,
     hasActions,
     isLoading,
@@ -33,42 +31,29 @@ export function useColumnProps<Entity extends object, EntitySet extends Explorer
     const gridColumns = useMemo(
         () =>
             getGridColumns(columns, {
-                isExpandable: !fixedColumns,
+                isExpandable: true,
                 isSelectable,
                 hasActions,
                 widths: savedWidths,
             }),
-        [columns, fixedColumns, isSelectable, hasActions, savedWidths],
+        [columns, isSelectable, hasActions, savedWidths],
     );
 
-    const settingsProps: Partial<DataGridPremiumProps> = fixedColumns
-        ? {
-              columnVisibilityModel: getFixedVisibility(columns, fixedColumns),
-              disableColumnMenu: true,
-              disableColumnPinning: true,
-          }
-        : {
-              columnVisibilityModel: settings.visible,
-              onColumnVisibilityModelChange: setVisible,
-              pinnedColumns: settings.pinned,
-              onPinnedColumnsChange: setPinned,
-              onColumnWidthChange: ({ colDef, width }) => {
-                  if (!getIsFitting()) {
-                      setWidth(colDef.field, width);
-                  }
-              },
-          };
+    const settingsProps: Partial<DataGridPremiumProps> = {
+        columnVisibilityModel: settings.visible,
+        onColumnVisibilityModelChange: setVisible,
+        pinnedColumns: settings.pinned,
+        onPinnedColumnsChange: setPinned,
+        onColumnWidthChange: ({ colDef, width }) => {
+            if (!getIsFitting()) {
+                setWidth(colDef.field, width);
+            }
+        },
+    };
 
     return {
         columnProps: { ...settingsProps, apiRef: gridApiRef, columns: gridColumns },
         saveColumns: save,
         resetColumns: reset,
     };
-}
-
-function getFixedVisibility(
-    columns: { id: string }[],
-    fixedColumns: string[],
-): GridColumnVisibilityModel {
-    return Object.fromEntries(columns.map(({ id }) => [id, fixedColumns.includes(id)]));
 }

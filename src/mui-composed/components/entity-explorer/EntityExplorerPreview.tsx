@@ -2,13 +2,7 @@ import React, { useMemo } from "react";
 
 import { getGridColumns } from "./columns/gridColumns";
 import { ExplorerGrid } from "./grid/ExplorerGrid";
-import type { EntityListProps, ExplorerSet } from "./types";
-
-interface EntityExplorerPreviewProps<Entity extends object, EntitySet extends ExplorerSet>
-    extends EntityListProps<Entity, EntitySet> {
-    /** The height of this many rows. */
-    rowCount: number;
-}
+import type { EntityExplorerPreviewProps, ExplorerSet } from "./types";
 
 /** A few rows and nothing else, for a card. */
 export function EntityExplorerPreview<Entity extends object, EntitySet extends ExplorerSet>({

@@ -4,12 +4,10 @@ import Breadcrumbs from "@mui/material/Breadcrumbs";
 import Divider from "@mui/material/Divider";
 import React from "react";
 
-import type { ExplorerSets } from "../types";
+import type { ExplorerSetNavigation } from "../types";
 import { SetBreadcrumb } from "./SetBreadcrumb";
 
-type SetBreadcrumbsProps = Pick<ExplorerSets, "path" | "onOpen">;
-
-export function SetBreadcrumbs({ path, onOpen }: SetBreadcrumbsProps) {
+export function SetBreadcrumbs({ path, onOpen }: ExplorerSetNavigation) {
     const items = [...path, { id: undefined, name: "Root" }].reverse();
 
     return (

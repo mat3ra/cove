@@ -3,17 +3,20 @@ import { useCallback, useEffect, useRef } from "react";
 
 import type { GridSettings } from "./useColumnSettings";
 
+const NO_SETTINGS: GridSettings = { visible: {}, pinned: {}, widths: {} };
+
 interface AutosizeParams {
     isLoading: boolean;
     hasRows: boolean;
-    settings: GridSettings;
+    /** Of the columns the user can set up. */
+    settings?: GridSettings;
 }
 
 /**
  * Fits the columns to their content when the first rows arrive and when other columns are shown or
  * pinned. The widths the user has chosen stay.
  */
-export function useAutosize({ isLoading, hasRows, settings }: AutosizeParams) {
+export function useAutosize({ isLoading, hasRows, settings = NO_SETTINGS }: AutosizeParams) {
     const { visible, pinned, widths } = settings;
     const gridApiRef = useGridApiRef();
     const isFittedRef = useRef(false);

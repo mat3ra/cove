@@ -211,11 +211,15 @@ export interface ExplorerColumnSettings {
     onReset?: () => Promise<void>;
 }
 
-export interface ExplorerSets {
+/** For moving through the sets. */
+export interface ExplorerSetNavigation {
     /** The open set and its parents, the open one first. Empty at the top level. Memoized. */
     path: { id: string; name: string }[];
     /** Undefined is the top level. */
     onOpen: (setId?: string) => void;
+}
+
+export interface ExplorerSets extends ExplorerSetNavigation {
     /** Turns on the "Set" tool: a new set in the open one. */
     onCreate?: (name: string) => Promise<void>;
     /** Turns on the "Move to set" action. Undefined is the top level. */
@@ -242,7 +246,7 @@ export interface ExplorerState {
     savedSearchIds: string[];
 }
 
-/** The props an explorer and its preview share. */
+/** The props all the explorers share. */
 export interface EntityListProps<Entity extends object, EntitySet extends ExplorerSet> {
     /** Labels ("No Workflows Yet") and the CSS class. */
     entityName: string;
@@ -252,40 +256,65 @@ export interface EntityListProps<Entity extends object, EntitySet extends Explor
     /** Memoized, or a module-level constant. */
     columns: ExplorerColumn<NoInfer<Entity>, NoInfer<EntitySet>>[];
     density?: "compact" | "standard" | "comfortable";
+}
+
+/** Of the explorers whose rows open. */
+export interface OpenEntityProps<Entity extends object> {
     /** A click on a row that is not a set. */
     onOpen?: (entity: NoInfer<Entity>, event?: MouseEvent<HTMLElement>) => void;
 }
 
-export interface EntityExplorerProps<Entity extends object, EntitySet extends ExplorerSet>
+/** Of the explorers with pages, sorting and sets. */
+export interface PagedListProps<Entity extends object, EntitySet extends ExplorerSet>
     extends EntityListProps<Entity, EntitySet> {
     /** Of all the pages. */
     count: number;
-    onReload: () => void;
-
     state: ExplorerState;
     /** Gets the fields that have changed, to merge into the state. */
     onStateChange: (changes: Partial<ExplorerState>) => void;
+    /** Turns on sets: the breadcrumbs and the ".." row. */
+    sets?: ExplorerSetNavigation;
+}
 
-    /** In the order they are shown. */
-    actions?: ExplorerAction<NoInfer<Entity>, NoInfer<EntitySet>>[];
-    tools?: ExplorerTool<NoInfer<Entity>, NoInfer<EntitySet>>[];
+/** Of the explorers with a search above the grid, and columns the user can set up. */
+export interface SearchableListProps<Entity extends object, EntitySet extends ExplorerSet>
+    extends PagedListProps<Entity, EntitySet> {
     filters?: ExplorerFilter[];
     /** Turns on the advanced search. */
     search?: ExplorerSearch;
     /** Turns on the search history, and saving of the advanced searches. */
     savedSearches?: ExplorerSavedSearches;
     columnSettings?: ExplorerColumnSettings;
-    /** Turns on sets: the breadcrumbs and the ".." row. */
-    sets?: ExplorerSets;
-
-    /** Makes it a choice: a click selects the row, and a "Select" button calls this. */
-    onSelect?: (ids: string[]) => void | Promise<void>;
     /** An action has failed. Default: an alert with the message. */
     onError?: (error: unknown, message: string) => void;
+}
 
-    /** Exactly these columns, which the user cannot change. A module-level constant. */
-    fixedColumns?: string[];
+export interface EntityExplorerProps<Entity extends object, EntitySet extends ExplorerSet>
+    extends SearchableListProps<Entity, EntitySet>,
+        OpenEntityProps<Entity> {
+    onReload: () => void;
+    /** In the order they are shown. */
+    actions?: ExplorerAction<NoInfer<Entity>, NoInfer<EntitySet>>[];
+    tools?: ExplorerTool<NoInfer<Entity>, NoInfer<EntitySet>>[];
+    sets?: ExplorerSets;
+}
+
+export interface EntityExplorerSelectProps<Entity extends object, EntitySet extends ExplorerSet>
+    extends SearchableListProps<Entity, EntitySet> {
+    /** Gets the ids of the chosen rows. */
+    onSelect: (ids: string[]) => void | Promise<void>;
+}
+
+export interface EntityExplorerFixedProps<Entity extends object, EntitySet extends ExplorerSet>
+    extends PagedListProps<Entity, EntitySet>,
+        OpenEntityProps<Entity> {
+    /** The height of this many rows. Default: all the height there is. */
     fixedRowCount?: number;
-    disableToolbar?: boolean;
-    disableActions?: boolean;
+}
+
+export interface EntityExplorerPreviewProps<Entity extends object, EntitySet extends ExplorerSet>
+    extends EntityListProps<Entity, EntitySet>,
+        OpenEntityProps<Entity> {
+    /** The height of this many rows. */
+    rowCount: number;
 }

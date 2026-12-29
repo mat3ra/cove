@@ -1,6 +1,6 @@
-import { type MouseEvent, createContext } from "react";
+import { createContext } from "react";
 
-import type { ExplorerActionPlace, ExplorerIcon } from "../types";
+import type { ExplorerIcon } from "../types";
 
 /** An action or a tool, ready for its button or menu item. */
 export interface ActionItem {
@@ -11,11 +11,9 @@ export interface ActionItem {
     run: () => void;
 }
 
-/** For the parts of the grid that MUI renders (the row actions, the toolbar) and the dialogs. */
+/** For the grid's toolbar, which MUI renders, and the dialogs. */
 export interface GridActions {
     entityName: string;
-    getRowActions: (rowId: string, place: ExplorerActionPlace) => ActionItem[];
-    openRowMenu: (event: MouseEvent<HTMLElement>, rowId: string) => void;
     selectedCount: number;
     selectionActions: ActionItem[];
     settingsActions: ActionItem[];

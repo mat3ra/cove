@@ -54,3 +54,5 @@ export const COLUMNS: ExplorerColumn<Material, MaterialSet>[] = [
 ];
 
 export const PREVIEW_COLUMNS = COLUMNS.slice(0, 3).map((column) => ({ ...column, flex: 1 }));
+
+export const FIXED_COLUMNS = COLUMNS.filter(({ id }) => ["name", "createdAt"].includes(id));

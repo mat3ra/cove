@@ -1,6 +1,5 @@
 import { type ReactNode, useMemo, useState } from "react";
 
-import type { ActionItem } from "../actions/GridActionsContext";
 import type { ToolItem } from "../header/ToolButtons";
 import type {
     ExplorerAction,
@@ -10,10 +9,9 @@ import type {
     ExplorerSet,
     ExplorerTool,
 } from "../types";
+import { useActionRunner } from "./useActionRunner";
 
 const DEFAULT_PLACES: ExplorerActionPlace[] = ["menu"];
-
-type Runnable = Pick<ExplorerAction, "id" | "label" | "icon">;
 
 interface ActionItemsParams<Entity extends object, EntitySet extends ExplorerSet> {
     actions: ExplorerAction<Entity, EntitySet>[];
@@ -36,7 +34,7 @@ export function useActionItems<Entity extends object, EntitySet extends Explorer
     context,
     onError,
 }: ActionItemsParams<Entity, EntitySet>) {
-    const { runningIds, run } = useActionRunner(onError);
+    const { toItem } = useActionRunner(onError);
     const [openDialog, setOpenDialog] = useState<OpenDialog>();
     const dialogContext = { ...context, onClose: () => setOpenDialog(undefined) };
     const dialogRows = useMemo(
@@ -59,16 +57,6 @@ export function useActionItems<Entity extends object, EntitySet extends Explorer
                   ?.dialog?.(dialogRows, dialogContext);
     };
 
-    const toItem = (runnable: Runnable, action: () => void | Promise<void>): ActionItem => ({
-        id: runnable.id,
-        label: runnable.label,
-        icon: runnable.icon,
-        isRunning: runningIds.includes(runnable.id),
-        run: () => {
-            run(runnable, action).catch(console.error);
-        },
-    });
-
     const getActions = (rows: ExplorerRow<Entity, EntitySet>[], place: ExplorerActionPlace) =>
         actions.filter(
             (action) =>
@@ -86,7 +74,6 @@ export function useActionItems<Entity extends object, EntitySet extends Explorer
 
     return {
         renderDialog,
-        toItem,
         toolItems: tools.map(
             (tool): ToolItem => ({
                 ...toItem(tool, () =>
@@ -115,25 +102,6 @@ export function useActionItems<Entity extends object, EntitySet extends Explorer
             }),
         ),
     };
-}
-
-/** Until an action ends, its button shows a loader. */
-function useActionRunner(onError: ActionItemsParams<object, ExplorerSet>["onError"]) {
-    const [runningIds, setRunningIds] = useState<string[]>([]);
-
-    const run = async ({ id, label }: Runnable, action: () => void | Promise<void>) => {
-        setRunningIds((ids) => [...ids, id]);
-
-        try {
-            await action();
-        } catch (error) {
-            onError(error, `Failed: ${label}`);
-        } finally {
-            setRunningIds((ids) => ids.filter((runningId) => runningId !== id));
-        }
-    };
-
-    return { runningIds, run };
 }
 
 function isActionAvailable<Entity extends object, EntitySet extends ExplorerSet>(
