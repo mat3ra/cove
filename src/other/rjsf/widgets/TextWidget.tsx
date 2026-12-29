@@ -1,6 +1,5 @@
 import TextField, { TextFieldProps } from "@mui/material/TextField";
-import { getDisplayLabel, WidgetProps } from "@rjsf/utils";
-import validator from "@rjsf/validator-ajv8";
+import { WidgetProps } from "@rjsf/utils";
 import React from "react";
 
 export function TextWidget({
@@ -27,7 +26,7 @@ export function TextWidget({
             options,
             schema,
             uiSchema,
-            formContext,
+            registry,
         } = props;
 
         const _onChange = (event: React.ChangeEvent<HTMLInputElement>) =>
@@ -37,7 +36,11 @@ export function TextWidget({
         const _onFocus = (event: React.FocusEvent<HTMLInputElement>) =>
             onFocus(id, event.target.value);
 
-        const displayLabel = getDisplayLabel(validator, schema, uiSchema, formContext);
+        const displayLabel = registry.schemaUtils.getDisplayLabel(
+            schema,
+            uiSchema,
+            registry.globalUiOptions,
+        );
         // eslint-disable-next-line no-nested-ternary
         const type = password ? "password" : schema.type === "string" ? "text" : undefined;
         return (

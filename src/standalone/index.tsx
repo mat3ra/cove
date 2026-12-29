@@ -1,5 +1,5 @@
-import React from "react";
-import ReactDOM from "react-dom";
+import React, { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 
 import GalleryApp from "./GalleryApp";
 
@@ -7,5 +7,8 @@ const container = document.getElementById("root");
 if (!container) {
     throw new Error("Root element not found");
 }
-// react-dom 17 — no createRoot here.
-ReactDOM.render(<GalleryApp />, container);
+createRoot(container).render(
+    <StrictMode>
+        <GalleryApp />
+    </StrictMode>,
+);

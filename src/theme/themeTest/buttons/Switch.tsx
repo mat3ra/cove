@@ -11,7 +11,13 @@ export function SwitchTest() {
     return (
         <TestComponentContainer title="Switch">
             {sizes.map((size) => (
-                <Stack direction="row" spacing={1} alignItems="center" key={size}>
+                <Stack
+                    direction="row"
+                    spacing={1}
+                    key={size}
+                    sx={{
+                        alignItems: "center",
+                    }}>
                     <Typography variant="caption">{size}</Typography>
                     <Switch defaultChecked size={size} />
                     <Switch defaultChecked size={size} disabled />

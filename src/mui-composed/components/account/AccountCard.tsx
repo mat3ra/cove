@@ -28,9 +28,11 @@ export function AccountCard({ account, onClick, subtitle, size = "medium" }: Acc
         <Stack
             direction="row"
             spacing={1.5}
-            alignItems="center"
-            sx={{ cursor: onClick ? "pointer" : "default" }}
-            onClick={onClick}>
+            onClick={onClick}
+            sx={{
+                alignItems: "center",
+                cursor: onClick ? "pointer" : "default",
+            }}>
             <Avatar
                 src={avatarUrl}
                 alt={name}
@@ -41,20 +43,28 @@ export function AccountCard({ account, onClick, subtitle, size = "medium" }: Acc
                 }}>
                 {!avatarUrl ? name.substring(0, 1).toUpperCase() : undefined}
             </Avatar>
-            <Stack spacing={0.2} overflow="hidden">
+            <Stack
+                spacing={0.2}
+                sx={{
+                    overflow: "hidden",
+                }}>
                 <Typography
                     variant={currentSize.name}
                     noWrap
-                    fontWeight="bold"
-                    className="account-card-name">
+                    className="account-card-name"
+                    sx={{
+                        fontWeight: "bold",
+                    }}>
                     {name}
                 </Typography>
                 {subtitle && (
                     <Typography
                         variant={currentSize.type}
-                        color="text.secondary"
                         noWrap
-                        className="account-card-type">
+                        className="account-card-type"
+                        sx={{
+                            color: "text.secondary",
+                        }}>
                         {subtitle}
                     </Typography>
                 )}

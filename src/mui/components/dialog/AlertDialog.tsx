@@ -1,5 +1,5 @@
-import Alert from "@mui/lab/Alert";
-import AlertTitle from "@mui/lab/AlertTitle";
+import Alert from "@mui/material/Alert";
+import AlertTitle from "@mui/material/AlertTitle";
 import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
 import Slide, { SlideProps } from "@mui/material/Slide";
@@ -18,7 +18,13 @@ export interface AlertDialogProps {
 
 export default function AlertDialog({ title, text, onCloseClick }: AlertDialogProps) {
     return (
-        <Dialog open TransitionComponent={Transition} keepMounted onClose={onCloseClick}>
+        <Dialog
+            open
+            keepMounted
+            onClose={onCloseClick}
+            slots={{
+                transition: Transition,
+            }}>
             <DialogContent sx={{ p: 2.5 }}>
                 <Alert severity="error">
                     <AlertTitle>

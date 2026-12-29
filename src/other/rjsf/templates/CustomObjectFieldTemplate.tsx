@@ -3,6 +3,7 @@
 import Grid from "@mui/material/Grid";
 import { useTheme } from "@mui/material/styles";
 import {
+    buttonId,
     canExpand,
     descriptionId,
     FormContextType,
@@ -33,10 +34,10 @@ function ObjectFieldTemplate<
     disabled,
     readonly,
     uiSchema,
-    idSchema,
+    fieldPathId,
     schema,
     formData,
-    onAddClick,
+    onAddProperty,
     registry,
 }: ObjectFieldTemplateProps<T, S, F>) {
     const theme = useTheme();
@@ -59,7 +60,7 @@ function ObjectFieldTemplate<
         <>
             {title && (
                 <TitleFieldTemplate
-                    id={titleId<T>(idSchema)}
+                    id={titleId(fieldPathId)}
                     title={title}
                     required={required}
                     schema={schema}
@@ -69,7 +70,7 @@ function ObjectFieldTemplate<
             )}
             {description && (
                 <DescriptionFieldTemplate
-                    id={descriptionId<T>(idSchema)}
+                    id={descriptionId(fieldPathId)}
                     description={description}
                     schema={schema}
                     uiSchema={uiSchema}
@@ -84,24 +85,30 @@ function ObjectFieldTemplate<
                         element.content
                     ) : (
                         <Grid
-                            item
-                            xs={12}
-                            sm={6}
-                            md={4}
-                            lg={3}
-                            xl={2}
                             key={index}
-                            rowSpacing={theme.spacing(1.25)}>
+                            rowSpacing={theme.spacing(1.25)}
+                            size={{
+                                xs: 12,
+                                sm: 6,
+                                md: 4,
+                                lg: 3,
+                                xl: 2,
+                            }}>
                             {element.content}
                         </Grid>
                     ),
                 )}
                 {canExpand<T, S, F>(schema, uiSchema, formData) && (
-                    <Grid container justifyContent="flex-end">
-                        <Grid item>
+                    <Grid
+                        container
+                        sx={{
+                            justifyContent: "flex-end",
+                        }}>
+                        <Grid>
                             <AddButton
-                                className="object-property-expand"
-                                onClick={onAddClick(schema)}
+                                id={buttonId(fieldPathId, "add")}
+                                className="rjsf-object-property-expand"
+                                onClick={onAddProperty}
                                 disabled={disabled || readonly}
                                 uiSchema={uiSchema}
                                 registry={registry}

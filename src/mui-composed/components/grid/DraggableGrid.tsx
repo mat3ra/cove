@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-props-no-spreading */
-import Grid from "@mui/material/Unstable_Grid2";
+import { Draggable } from "@hello-pangea/dnd";
+import Grid from "@mui/material/Grid";
 import React from "react";
-import { Draggable } from "react-beautiful-dnd";
 
 interface Props {
     draggableId: string;
@@ -18,9 +18,7 @@ export default function DraggableGrid({ draggableId, index, xs, md, xl, children
             {(provided) => {
                 return (
                     <Grid
-                        xs={xs}
-                        md={md}
-                        xl={xl}
+                        size={{ xs, md, xl }}
                         ref={provided.innerRef}
                         {...provided.draggableProps}
                         {...provided.dragHandleProps}>

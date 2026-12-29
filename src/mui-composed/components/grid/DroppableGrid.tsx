@@ -1,6 +1,6 @@
-import Grid from "@mui/material/Unstable_Grid2";
+import { DragDropContext, Droppable, OnDragEndResponder } from "@hello-pangea/dnd";
+import Grid from "@mui/material/Grid";
 import React from "react";
-import { DragDropContext, Droppable, OnDragEndResponder } from "react-beautiful-dnd";
 
 interface Props {
     droppableId: string;

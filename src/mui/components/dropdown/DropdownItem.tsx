@@ -36,8 +36,10 @@ export function DropdownItem({
                 <ListItemIcon>{icon || <IconByName name="shapes.blurCircular" />}</ListItemIcon>
             ) : null}
             <ListItemText
-                primaryTypographyProps={{ variant: "caption", color: "text.primary" }}
-                className="DropdownItemText">
+                className="DropdownItemText"
+                slotProps={{
+                    primary: { variant: "caption", color: "text.primary" },
+                }}>
                 {children}
             </ListItemText>
             {showCheckIcon ? (

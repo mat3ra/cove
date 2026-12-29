@@ -12,7 +12,11 @@ function TestComponentContainer({
 }) {
     return (
         <Paper sx={{ p: 2, m: 2 }} elevation={1}>
-            <Stack spacing={2} alignItems="center">
+            <Stack
+                spacing={2}
+                sx={{
+                    alignItems: "center",
+                }}>
                 {title && <Typography variant="h6">{title}</Typography>}
                 {children}
             </Stack>

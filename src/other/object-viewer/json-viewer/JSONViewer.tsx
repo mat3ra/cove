@@ -1,8 +1,8 @@
 /* eslint-disable react/require-default-props */
 /* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prefer-stateless-function */
+import ReactJson from "@microlink/react-json-view";
 import React from "react";
-import ReactJson from "react-json-view";
 import _ from "underscore";
 
 export interface JSONViewerProps {

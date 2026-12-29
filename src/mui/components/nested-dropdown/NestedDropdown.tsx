@@ -149,7 +149,11 @@ export default function NestedDropdown({
                             {Boolean(header) && (
                                 <>
                                     <ListItem>
-                                        <Typography variant="h6" color="text.primary">
+                                        <Typography
+                                            variant="h6"
+                                            sx={{
+                                                color: "text.primary",
+                                            }}>
                                             {header}
                                         </Typography>
                                     </ListItem>

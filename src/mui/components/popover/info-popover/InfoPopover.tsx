@@ -1,9 +1,8 @@
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import Popover from "@mui/material/Popover";
-import { SxProps, Theme } from "@mui/material/styles";
+import { styled, SxProps } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
-import { makeStyles, styled } from "@mui/styles";
 import React, { useRef, useState } from "react";
 
 import IconByName from "../../icon/IconByName";
@@ -19,7 +18,7 @@ export const InfoIconButton = styled(IconButton)({
     },
 });
 
-export const PopoverTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
+export const PopoverTitle = styled(Typography)(({ theme }) => ({
     fontSize: 14,
     fontWeight: "bold",
     margin: 0,
@@ -27,14 +26,14 @@ export const PopoverTitle = styled(Typography)(({ theme }: { theme: Theme }) => 
     paddingBottom: theme.spacing(1),
 }));
 
-export const PopoverText = styled(Typography)(({ theme }: { theme: Theme }) => ({
+export const PopoverText = styled(Typography)(({ theme }) => ({
     padding: 0,
     fontSize: "inherit",
     paddingTop: theme.spacing(1),
     paddingBottom: theme.spacing(1),
 }));
 
-export const PopoverButton = styled(Button)(({ theme }: { theme: Theme }) => ({
+export const PopoverButton = styled(Button)(({ theme }) => ({
     "&:hover": {
         backgroundColor: "transparent",
     },
@@ -42,17 +41,6 @@ export const PopoverButton = styled(Button)(({ theme }: { theme: Theme }) => ({
     padding: 0,
     marginTop: theme.spacing(1),
     marginBottom: theme.spacing(1),
-}));
-
-const useStyles = makeStyles((theme: Theme) => ({
-    paper: {
-        minWidth: 300,
-        maxWidth: 400,
-        fontSize: 13,
-        paddingLeft: theme.spacing(2),
-        paddingRight: theme.spacing(2),
-        paddingBottom: 0,
-    },
 }));
 
 export interface InfoPopoverProps {
@@ -69,7 +57,6 @@ export default function InfoPopover(props: InfoPopoverProps) {
 
     const [anchorEl, setAnchorEl] = useState(null);
     const iconRef = useRef(null);
-    const classes = useStyles();
     const isOpen = Boolean(anchorEl);
     const popoverId = `docs-popover-${title.replace(/\s/g, "")}`;
 
@@ -113,7 +100,11 @@ export default function InfoPopover(props: InfoPopoverProps) {
                     horizontal: "right",
                 }}
                 disableScrollLock
-                classes={{ paper: classes.paper }}>
+                slotProps={{
+                    paper: {
+                        sx: { minWidth: 300, maxWidth: 400, fontSize: 13, px: 2, pb: 0 },
+                    },
+                }}>
                 {title ? <PopoverTitle>{title}</PopoverTitle> : null}
                 <PopoverText>{children}</PopoverText>
                 {onButtonClick ? (
