@@ -8,6 +8,7 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import React, { useEffect, useRef, useState } from "react";
 
+import { useGridActions } from "../../hooks/useGridActions";
 import type { ExplorerSavedSearches, SavedQuickSearch } from "../../types";
 import { HighlightedText } from "./HighlightedText";
 import { SearchOption } from "./SearchOption";
@@ -28,6 +29,7 @@ interface QuickSearchProps {
 
 /** The search field: it applies the text when the user stops typing, and saves it on blur. */
 export function QuickSearch({ text, onChange, savedSearches }: QuickSearchProps) {
+    const { onError } = useGridActions();
     const [inputText, setInputText] = useState(text);
     const [isOpen, setIsOpen] = useState(false);
     // The input also reports the text it starts with.
@@ -49,7 +51,9 @@ export function QuickSearch({ text, onChange, savedSearches }: QuickSearchProps)
         const name = inputText.trim();
 
         if (name) {
-            savedSearches?.onAdd({ type: "quickSearch", name, text: name }).catch(console.error);
+            savedSearches
+                ?.onAdd({ type: "quickSearch", name, text: name })
+                .catch((error) => onError(error, "Failed: Save quick search"));
         }
     };
 
@@ -58,7 +62,11 @@ export function QuickSearch({ text, onChange, savedSearches }: QuickSearchProps)
             <SearchOption
                 key={option.id}
                 id={option.id}
-                onClick={() => savedSearches?.onRemoveAll("quickSearch").catch(console.error)}>
+                onClick={() => {
+                    savedSearches
+                        ?.onRemoveAll("quickSearch")
+                        .catch((error) => onError(error, "Failed: Clear quick searches"));
+                }}>
                 <Typography variant="caption" sx={{ color: "primary.light" }}>
                     {option.name}
                 </Typography>
@@ -75,7 +83,9 @@ export function QuickSearch({ text, onChange, savedSearches }: QuickSearchProps)
                         size="small"
                         onClick={(event) => {
                             event.preventDefault();
-                            savedSearches?.onRemove(option.id).catch(console.error);
+                            savedSearches
+                                ?.onRemove(option.id)
+                                .catch((error) => onError(error, "Failed: Remove quick search"));
                         }}>
                         <Clear />
                     </IconButton>

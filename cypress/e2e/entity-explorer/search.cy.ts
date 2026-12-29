@@ -1,4 +1,11 @@
-import { getRow, openPage, shouldShowAlert, shouldShowCount, shouldShowNames } from "./helpers";
+import {
+    getRow,
+    openPage,
+    shouldShowAlert,
+    shouldShowCount,
+    shouldShowNames,
+    toggleFailingServer,
+} from "./helpers";
 
 const getQuickSearch = () => cy.get("#quick-search-autocomplete");
 
@@ -105,6 +112,23 @@ describe("EntityExplorer: quick search and filters", () => {
         getQuickSearch().clear().click();
         cy.get("#quick-search #clear").click();
         cy.contains("#quick-search li", "nickel").should("not.exist");
+    });
+
+    it("tells about the error when the history cannot be changed", () => {
+        getQuickSearch().type("gold").blur();
+        getQuickSearch().clear();
+        cy.get("#quick-search li").should("have.length", 2);
+        toggleFailingServer();
+
+        getQuickSearch().click();
+        cy.contains("#quick-search li", "gold").find("#quick-search-clear").click();
+        shouldShowAlert("Failed: Remove quick search");
+        cy.get("#quick-search #clear").click();
+        shouldShowAlert("Failed: Clear quick searches");
+        cy.contains("#quick-search li", "gold").should("exist");
+
+        getQuickSearch().type("iron").blur();
+        shouldShowAlert("Failed: Save quick search");
     });
 });
 
