@@ -33,9 +33,14 @@ export const COLUMNS: ExplorerColumn<Material, MaterialSet>[] = [
     {
         id: "status",
         title: "Status",
+        pinned: "right",
         value: ({ isDraft }) => (isDraft ? "draft" : "ready"),
         render: ({ isDraft }) => (
-            <LabelCell text={isDraft ? "draft" : "ready"} color={isDraft ? "default" : "success"} />
+            <LabelCell
+                text={isDraft ? "draft" : "ready"}
+                description={isDraft ? "Not saved yet" : "Ready to be used"}
+                color={isDraft ? "default" : "success"}
+            />
         ),
     },
     {

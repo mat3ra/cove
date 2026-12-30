@@ -16,7 +16,7 @@ export interface GridSettings {
     widths: Record<string, number>;
 }
 
-type SettingsColumn = Pick<ExplorerColumn<never, never>, "id" | "isHidden" | "isPinned">;
+type SettingsColumn = Pick<ExplorerColumn<never, never>, "id" | "isHidden" | "pinned">;
 
 /** Which columns are shown, pinned and how wide. */
 export function useColumnSettings(
@@ -82,13 +82,16 @@ function getToggleableColumns(columns: SettingsColumn[]): SettingsColumn[] {
 }
 
 function getDefaultPinned(columns: SettingsColumn[]): GridPinnedColumnFields {
+    const getPinnedTo = (side: "left" | "right") =>
+        columns.filter(({ pinned }) => pinned === side).map(({ id }) => id);
+
     return {
         left: [
             GRID_CHECKBOX_SELECTION_FIELD,
             GRID_DETAIL_PANEL_TOGGLE_FIELD,
-            ...columns.filter(({ isPinned }) => isPinned).map(({ id }) => id),
+            ...getPinnedTo("left"),
         ],
-        right: [ACTIONS_FIELD],
+        right: [...getPinnedTo("right"), ACTIONS_FIELD],
     };
 }
 
