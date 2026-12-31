@@ -14,10 +14,22 @@ import type { EntityExplorerSelectProps, ExplorerSet } from "./types";
 
 const SELECT = { id: "selectItems", label: "Select", icon: LibraryAdd };
 
-const isEntityRow = (row: GridRow<object, ExplorerSet>) => !isBackRow(row) && !row.isSet;
+type CanSelect = (row: GridRow<object, ExplorerSet>) => boolean;
 
-/** A choice of rows: a click selects the row, and the "Select" button calls `onSelect`. */
+const CAN_SELECT: Record<
+    NonNullable<EntityExplorerSelectProps<object, ExplorerSet>["selects"]>,
+    CanSelect
+> = {
+    entities: (row) => !isBackRow(row) && !row.isSet,
+    sets: (row) => !isBackRow(row) && row.isSet,
+};
+
+/**
+ * A choice of rows, and the "Select" button that calls `onSelect`. A click selects an entity; a set
+ * opens, so it is selected by its check mark.
+ */
 export function EntityExplorerSelect<Entity extends object, EntitySet extends ExplorerSet>({
+    selects = "entities",
     onSelect,
     onError = alertError,
     loadDetails,
@@ -30,13 +42,22 @@ export function EntityExplorerSelect<Entity extends object, EntitySet extends Ex
     const selection = useGridSelection({
         rows,
         isEnabled: true,
-        canSelect: isEntityRow,
+        canSelect: CAN_SELECT[selects],
     });
 
     const { toggle } = selection;
     const openRow = useMemo(
-        () => getRowOpener({ rows, sets, onEntityRow: ({ id }) => toggle(id) }),
-        [rows, sets, toggle],
+        () =>
+            getRowOpener({
+                rows,
+                sets,
+                onEntityRow: ({ id }) => {
+                    if (selects === "entities") {
+                        toggle(id);
+                    }
+                },
+            }),
+        [rows, sets, selects, toggle],
     );
 
     const select = async () => {

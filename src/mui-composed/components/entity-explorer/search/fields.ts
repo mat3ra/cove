@@ -21,12 +21,27 @@ interface FieldType {
     operators?: string[];
     placeholder?: string;
     defaultValue?: string;
+    inputType?: "number";
     /** Default: a text match. */
     transform?: SelectorField["transform"];
 }
 
+const NUMBER_OPERATORS: Record<string, string> = {
+    "=": "$eq",
+    "!=": "$ne",
+    "<": "$lt",
+    "<=": "$lte",
+    ">": "$gt",
+    ">=": "$gte",
+};
+
 const FIELD_TYPES: Record<NonNullable<ExplorerSearchField["type"]>, FieldType> = {
     text: {},
+    number: {
+        operators: Object.keys(NUMBER_OPERATORS),
+        inputType: "number",
+        transform: ({ operator, value }) => ({ [NUMBER_OPERATORS[operator]]: Number(value) }),
+    },
     date: {
         operators: Object.keys(DATE_OPERATORS),
         placeholder: DATE_FORMAT.toUpperCase(),
@@ -72,13 +87,14 @@ export function getEmptyQuery([{ id }]: ExplorerSearchField[]): RuleGroupType {
 }
 
 export function toBuilderField({ id, type = DEFAULT_TYPE }: ExplorerSearchField): Field {
-    const { operators, placeholder, defaultValue } = FIELD_TYPES[type];
+    const { operators, placeholder, defaultValue, inputType } = FIELD_TYPES[type];
 
     return {
         name: id,
         label: id,
         placeholder,
         defaultValue,
+        inputType,
         operators: operators?.map((name) => ({ name, label: name })),
     };
 }
@@ -91,6 +107,7 @@ function toSelectorField({
     id,
     field = id,
     type = DEFAULT_TYPE,
+    element,
 }: ExplorerSearchField): SelectorField {
-    return { id, field, transform: FIELD_TYPES[type].transform };
+    return { id, field, element, transform: FIELD_TYPES[type].transform };
 }

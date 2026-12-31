@@ -7,6 +7,7 @@ export function ValueEditor({
     title,
     disabled,
     value,
+    inputType,
     handleOnChange,
 }: ValueEditorProps) {
     return (
@@ -16,6 +17,7 @@ export function ValueEditor({
             disabled={disabled}
             size="small"
             value={value}
+            type={inputType ?? undefined}
             onChange={(event) => handleOnChange(event.target.value)}
             slotProps={{ htmlInput: { "data-testid": "advanced-search-value" } }}
         />

@@ -16,6 +16,17 @@ export const SEARCH: ExplorerSearch = {
         { id: "createdAt", type: "date" },
         { id: "isPublic", type: "boolean" },
         { id: "draft", field: "isDraft", type: "boolean" },
+        {
+            id: "density",
+            field: "properties",
+            type: "number",
+            element: { where: { name: "density" }, field: "value" },
+        },
+        {
+            id: "symmetry",
+            field: "properties",
+            element: { where: { name: "symmetry" }, field: "symbol" },
+        },
     ],
     jsonSchema: {
         type: "object",

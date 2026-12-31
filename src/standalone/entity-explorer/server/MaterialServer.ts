@@ -69,6 +69,7 @@ export class MaterialServer {
                 createdAt: new Date().toISOString(),
                 isPublic: false,
                 isDraft: true,
+                properties: [],
                 setId,
             },
             ...this.materials,

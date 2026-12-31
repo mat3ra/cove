@@ -35,8 +35,10 @@ export function useGridSelection<Entity extends object, EntitySet extends Explor
     return {
         isEnabled,
         gridProps,
-        // Not all the selected ids: a row may have gone since.
-        selectedRows: rows.filter(({ id }) => selectedIds.includes(id)),
+        // In the order of the selection. A row may have gone since.
+        selectedRows: selectedIds.flatMap(
+            (selectedId) => rows.find(({ id }) => id === selectedId) ?? [],
+        ),
         clear: () => setSelectedIds([]),
         toggle: useCallback(
             (rowId: string) =>

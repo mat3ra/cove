@@ -1,6 +1,8 @@
 import type { RuleGroupType, RuleType } from "react-querybuilder";
 
-export interface SelectorField {
+import type { ExplorerSearchField } from "../types";
+
+export interface SelectorField extends Pick<ExplorerSearchField, "element"> {
     /** The field's name in the query. */
     id: string;
     /** The field in the database. */
@@ -40,9 +42,14 @@ function toGroupSelector(
 
 function toRuleSelector(rule: RuleType, fields: SelectorField[]): Selector {
     const searchField = fields.find(({ id }) => id === rule.field);
-    const toMatch = searchField?.transform ?? matchText;
+    const match = (searchField?.transform ?? matchText)(rule);
+    const element = searchField?.element;
 
-    return { [searchField?.field ?? rule.field]: toMatch(rule) };
+    return {
+        [searchField?.field ?? rule.field]: element
+            ? { $elemMatch: { ...element.where, [element.field]: match } }
+            : match,
+    };
 }
 
 /** By the operator names of the query builder. */

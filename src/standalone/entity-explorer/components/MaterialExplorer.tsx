@@ -19,7 +19,7 @@ import type { MaterialServer } from "../server/MaterialServer";
 
 const PREVIEW_ROW_COUNT = 5;
 
-export type ExplorerMode = "full" | "select" | "fixed" | "preview";
+export type ExplorerMode = "full" | "select" | "select-sets" | "fixed" | "preview";
 
 interface MaterialExplorerProps {
     server: MaterialServer;
@@ -73,6 +73,12 @@ export function MaterialExplorer({ server, mode, onEvent }: MaterialExplorerProp
         },
     };
 
+    const selectProps = {
+        ...searchProps,
+        sets,
+        onSelect: (ids: string[]) => onEvent(`Selected: ${ids.join(", ")}`),
+    };
+
     const explorers: Record<ExplorerMode, ReactNode> = {
         full: (
             <EntityExplorer
@@ -88,13 +94,8 @@ export function MaterialExplorer({ server, mode, onEvent }: MaterialExplorerProp
                 onOpen={open}
             />
         ),
-        select: (
-            <EntityExplorerSelect
-                {...searchProps}
-                sets={sets}
-                onSelect={(ids) => onEvent(`Selected: ${ids.join(", ")}`)}
-            />
-        ),
+        select: <EntityExplorerSelect {...selectProps} />,
+        "select-sets": <EntityExplorerSelect {...selectProps} selects="sets" />,
         fixed: (
             <EntityExplorerFixed {...pageProps} columns={FIXED_COLUMNS} sets={sets} onOpen={open} />
         ),
