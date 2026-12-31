@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 import InputBase from "@mui/material/InputBase";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
-import styled from "@mui/material/styles/styled";
+import { styled } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import debounce from "lodash/debounce";
 import isObject from "lodash/isObject";
@@ -47,18 +47,30 @@ function Subtitle({ subtitle }: { subtitle?: string | Record<string, string> }) 
                         <React.Fragment key={key}>
                             <Typography
                                 variant="caption"
-                                color="text.primary"
-                                sx={{ pr: 0.5, fontWeight: "bold" }}>
+                                sx={{
+                                    color: "text.primary",
+                                    pr: 0.5,
+                                    fontWeight: "bold",
+                                }}>
                                 {key}
                             </Typography>
-                            <Typography variant="caption" color="text.primary" sx={{ pr: 1 }}>
+                            <Typography
+                                variant="caption"
+                                sx={{
+                                    color: "text.primary",
+                                    pr: 1,
+                                }}>
                                 {value}
                             </Typography>
                         </React.Fragment>
                     );
                 })
             ) : (
-                <Typography variant="caption" color="text.primary">
+                <Typography
+                    variant="caption"
+                    sx={{
+                        color: "text.primary",
+                    }}>
                     {subtitle}
                 </Typography>
             )}
@@ -94,11 +106,13 @@ export default function EntityName({
 
     return (
         <Stack
-            alignItems="center"
             spacing={2}
             onClick={onClick}
             className="entity-name"
-            direction="row">
+            direction="row"
+            sx={{
+                alignItems: "center",
+            }}>
             {/* Icon/Avatar */}
             {showIcon ? (
                 <Badge
@@ -107,7 +121,10 @@ export default function EntityName({
                     badgeContent={
                         subscriptIcon ? (
                             <Paper sx={{ borderRadius: "50%" }}>
-                                <Stack alignItems="center">
+                                <Stack
+                                    sx={{
+                                        alignItems: "center",
+                                    }}>
                                     <IconByName name={subscriptIcon} fontSize="small" />
                                 </Stack>
                             </Paper>
@@ -120,14 +137,18 @@ export default function EntityName({
                 </Badge>
             ) : null}
             {/* Entity name */}
-            <Stack className="entity-name-title" flexGrow={1}>
+            <Stack
+                className="entity-name-title"
+                sx={{
+                    flexGrow: 1,
+                }}>
                 {editable ? (
                     <StyledInput
                         // Without fullWidth, InputBase sizes to the input's default ~20-char
                         // intrinsic width and truncates typical entity names; let it fill the
                         // name area the header allocates instead.
                         fullWidth
-                        componentsProps={{
+                        slotProps={{
                             input: {
                                 className: "name",
                             },
@@ -157,11 +178,19 @@ export default function EntityName({
                     <Stack direction="row">
                         <Typography
                             variant="caption"
-                            color="text.primary"
-                            sx={{ fontWeight: "bold", mr: 0.5 }}>
+                            sx={{
+                                color: "text.primary",
+                                fontWeight: "bold",
+                                mr: 0.5,
+                            }}>
                             {descriptionLabel}:
                         </Typography>
-                        <Typography variant="caption" color="text.primary" className="description">
+                        <Typography
+                            variant="caption"
+                            className="description"
+                            sx={{
+                                color: "text.primary",
+                            }}>
                             {description}
                         </Typography>
                     </Stack>

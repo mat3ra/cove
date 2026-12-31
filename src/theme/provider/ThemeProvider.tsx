@@ -1,5 +1,8 @@
-import { StyledEngineProvider, ThemeProvider as BaseThemeProvider } from "@mui/material/styles";
-import { Theme } from "@mui/material/styles/createTheme";
+import {
+    StyledEngineProvider,
+    Theme,
+    ThemeProvider as BaseThemeProvider,
+} from "@mui/material/styles";
 import React from "react";
 
 import { LightMaterialUITheme } from "../theme";

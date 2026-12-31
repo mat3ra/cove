@@ -57,12 +57,14 @@ function MenuTabTextField({
                 defaultValue={tab.itemName}
                 value={tab.itemName}
                 autoFocus
-                InputProps={{ disableUnderline: true }}
                 sx={{ flexDirection: "row", alignItems: "center", width }}
                 onChange={(e) => onChangeHandler(e, tab)}
                 onSubmit={(e) => onSubmitHandler(e as unknown as ChangeEvent, tab)}
                 onBlur={(e) => onSubmitHandler(e, tab)}
                 onKeyDown={(e) => closeOnReturn(e, tab)}
+                slotProps={{
+                    input: { disableUnderline: true },
+                }}
             />
         </FormControl>
     );

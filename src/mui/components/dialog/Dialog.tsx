@@ -1,5 +1,4 @@
 /* eslint-disable react/jsx-props-no-spreading */
-import LoadingButton from "@mui/lab/LoadingButton";
 import Button, { ButtonProps } from "@mui/material/Button";
 import Dialog, { DialogProps } from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
@@ -85,7 +84,11 @@ function DialogModal({
                 id={draggableId}
                 component="div"
                 sx={{ cursor: draggableId ? "move" : "initial" }}>
-                <Grid container justifyContent="space-between">
+                <Grid
+                    container
+                    sx={{
+                        justifyContent: "space-between",
+                    }}>
                     {titleComponent || (
                         <Typography id={`${id}-modal-title`} noWrap variant="h6">
                             {title}
@@ -127,7 +130,7 @@ function DialogModal({
                     {...cancelButtonProps}>
                     {cancelButtonText}
                 </Button>
-                <LoadingButton
+                <Button
                     id={`${id}-submit-button`}
                     loading={isSubmitButtonProcessing}
                     variant="text"
@@ -136,7 +139,7 @@ function DialogModal({
                     onClick={handleSubmit}
                     {...submitButtonProps}>
                     {submitButtonText}
-                </LoadingButton>
+                </Button>
             </DialogActions>
         );
     };

@@ -49,10 +49,10 @@ export default function TotalWidget({
                 <IconByName name={iconName} sx={{ color: boxColor }} />
             </ColorBox>
             <Box className="info" sx={{ pl: 1, pr: 1 }}>
-                <Typography className="sum" variant="subtitle2" color={textColor}>
+                <Typography className="sum" variant="subtitle2" sx={{ color: textColor }}>
                     {sum}
                 </Typography>
-                <Typography className="total" variant="caption" color={textColor}>
+                <Typography className="total" variant="caption" sx={{ color: textColor }}>
                     {label}
                 </Typography>
             </Box>

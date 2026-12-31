@@ -22,7 +22,13 @@ export function ToggleButtonTest() {
     return (
         <TestComponentContainer title="Toggle Button">
             {sizes.map((size) => (
-                <Stack direction="row" spacing={2} alignItems="center" key={size}>
+                <Stack
+                    direction="row"
+                    spacing={2}
+                    key={size}
+                    sx={{
+                        alignItems: "center",
+                    }}>
                     <Typography variant="caption">{size}</Typography>
                     {orientations.map((orientation) => (
                         <React.Fragment key={orientation}>

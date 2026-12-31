@@ -7,9 +7,11 @@ import React, { useState } from "react";
 import Accordion from "../mui/components/accordion/Accordion";
 import ButtonMultiSelect from "../mui/components/button/ButtonMultiSelect";
 import CheckboxComponent from "../mui/components/checkbox/Checkbox";
+import DatePicker from "../mui/components/custom/date-picker/DatePicker";
 import InfoWidget from "../mui/components/custom/widgets/info-widget/InfoWidget";
 import TotalWidget from "../mui/components/custom/widgets/total-widget/TotalWidget";
 import Dialog from "../mui/components/dialog/Dialog";
+import { DefaultDropdownButton } from "../mui/components/dropdown/DefaultDropdownButton";
 import IconByName from "../mui/components/icon/IconByName";
 import LinearProgress from "../mui/components/linear-progress/LinearProgress";
 import InfoPopover from "../mui/components/popover/info-popover/InfoPopover";
@@ -18,9 +20,16 @@ import BasicSelect from "../mui/components/select/BasicSelect";
 import StyledStepper from "../mui/components/stepper/Stepper";
 import TabsMenu from "../mui/components/tabs/TabsMenu";
 import { AccountCard } from "../mui-composed/components/account/AccountCard";
+import DraggableGrid from "../mui-composed/components/grid/DraggableGrid";
+import DroppableGrid from "../mui-composed/components/grid/DroppableGrid";
+import useDndOrderState from "../mui-composed/components/grid/useDndOrderState";
 import { LoadingIndicator } from "../mui-composed/components/loading/LoadingIndicator";
+import { showErrorAlert, showSuccessAlert } from "../other/alerts";
+import CodeMirror from "../other/codemirror/CodeMirror";
 import JSONViewer from "../other/object-viewer/json-viewer/JSONViewer";
 import PlainTextViewer from "../other/object-viewer/plain-text-viewer/PlainTextViewer";
+import TextEditor from "../other/text-editor/TextEditor";
+import { AlertProvider } from "../theme/provider/AlertProvider";
 import { ButtonTest } from "../theme/themeTest/buttons/Button";
 import { ButtonGroupTest } from "../theme/themeTest/buttons/ButtonGroup";
 import { IconButtonTest } from "../theme/themeTest/buttons/IconButton";
@@ -74,9 +83,9 @@ function RadioGroupDemo() {
             label="Precision"
             value={value}
             items={[
-                { label: "Low", value: "low" },
-                { label: "Medium", value: "medium" },
-                { label: "High", value: "high" },
+                { id: "precision-low", label: "Low", value: "low" },
+                { id: "precision-medium", label: "Medium", value: "medium" },
+                { id: "precision-high", label: "High", value: "high" },
             ]}
             onChange={(_event, newValue) => setValue(newValue)}
         />
@@ -171,6 +180,75 @@ function DialogDemo() {
                 </Typography>
             </Dialog>
         </>
+    );
+}
+
+function TextEditorDemo() {
+    const [editable, setEditable] = useState(true);
+    const [descriptionObject, setDescriptionObject] = useState({
+        value: "# Silicon\n\nThe band gap is $$E_g = 1.12$$ eV.\n\n$$math\nE_g = E_c - E_v\n$$",
+    });
+
+    return (
+        <Stack spacing={1}>
+            <Box>
+                <Button variant="outlined" onClick={() => setEditable(!editable)}>
+                    {editable ? "View" : "Edit"}
+                </Button>
+            </Box>
+            <Box sx={{ height: 300, "& #editor": { height: "100%" } }}>
+                <TextEditor
+                    editable={editable}
+                    descriptionObject={descriptionObject}
+                    onSave={setDescriptionObject}
+                />
+            </Box>
+        </Stack>
+    );
+}
+
+function DraggableGridDemo() {
+    const [order, onDragEnd] = useDndOrderState(["Materials", "Workflows", "Jobs"]);
+
+    return (
+        <DroppableGrid droppableId="gallery-droppable-grid" onDragEnd={onDragEnd} spacing={2}>
+            {order.map((name, index) => (
+                <DraggableGrid key={name} draggableId={name} index={index} xs={4}>
+                    <Box sx={{ p: 2, border: 1, borderColor: "divider" }}>{name}</Box>
+                </DraggableGrid>
+            ))}
+        </DroppableGrid>
+    );
+}
+
+function AlertsDemo() {
+    return (
+        <AlertProvider>
+            <Stack direction="row" spacing={1}>
+                <Button onClick={() => showSuccessAlert("Material saved")}>Success</Button>
+                <Button onClick={() => showErrorAlert("Job failed to submit")}>Error</Button>
+            </Stack>
+        </AlertProvider>
+    );
+}
+
+const CODE_MIRROR_INITIAL_CONTENT = "&CONTROL\n    calculation = 'scf'\n/\n";
+
+function CodeMirrorDemo() {
+    const [content, setContent] = useState(CODE_MIRROR_INITIAL_CONTENT);
+    return (
+        <Stack spacing={1}>
+            <Button onClick={() => setContent(CODE_MIRROR_INITIAL_CONTENT)}>Reset</Button>
+            <CodeMirror
+                content={content}
+                updateContent={setContent}
+                options={{ lineNumbers: true }}
+                language="fortran"
+            />
+            <Typography variant="caption" id="code-mirror-saved-content">
+                {content}
+            </Typography>
+        </Stack>
     );
 }
 
@@ -301,9 +379,17 @@ export const GALLERY: GalleryEntry[] = [
         render: () => (
             <Stack direction="row" spacing={3}>
                 {ICON_NAMES.map((name) => (
-                    <Box key={name} textAlign="center">
+                    <Box
+                        key={name}
+                        sx={{
+                            textAlign: "center",
+                        }}>
                         <IconByName name={name} fontSize="large" />
-                        <Typography variant="caption" display="block">
+                        <Typography
+                            variant="caption"
+                            sx={{
+                                display: "block",
+                            }}>
                             {name}
                         </Typography>
                     </Box>
@@ -344,6 +430,44 @@ export const GALLERY: GalleryEntry[] = [
                 onUpdate={noop}
             />
         ),
+    },
+    {
+        category: "Inputs & Controls",
+        name: "DefaultDropdownButton",
+        source: "src/mui/components/dropdown/DefaultDropdownButton.tsx",
+        render: () => (
+            <DefaultDropdownButton fullWidth={false}>Select a model</DefaultDropdownButton>
+        ),
+    },
+    {
+        category: "Inputs & Controls",
+        name: "DatePicker",
+        source: "src/mui/components/custom/date-picker/DatePicker.tsx",
+        render: () => <DatePicker onChange={noop} isMaxOption />,
+    },
+    {
+        category: "Composed",
+        name: "DroppableGrid",
+        source: "src/mui-composed/components/grid/DroppableGrid.tsx",
+        render: () => <DraggableGridDemo />,
+    },
+    {
+        category: "Other",
+        name: "TextEditor",
+        source: "src/other/text-editor/TextEditor.tsx",
+        render: () => <TextEditorDemo />,
+    },
+    {
+        category: "Other",
+        name: "CodeMirror",
+        source: "src/other/codemirror/CodeMirror.tsx",
+        render: () => <CodeMirrorDemo />,
+    },
+    {
+        category: "Other",
+        name: "Alerts",
+        source: "src/theme/provider/AlertProvider.tsx",
+        render: () => <AlertsDemo />,
     },
     {
         category: "Viewers",

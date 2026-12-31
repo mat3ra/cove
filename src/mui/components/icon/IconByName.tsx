@@ -3,7 +3,7 @@ import AccountBalance from "@mui/icons-material/AccountBalance";
 import AccountBalanceWalletOutlined from "@mui/icons-material/AccountBalanceWalletOutlined";
 import AccountCircle from "@mui/icons-material/AccountCircle";
 import Add from "@mui/icons-material/Add";
-import AddCircleOutline from "@mui/icons-material/AddCircleOutline";
+import AddCircleOutlineOutlined from "@mui/icons-material/AddCircleOutlineOutlined";
 import Adjust from "@mui/icons-material/Adjust";
 import ArrowDownward from "@mui/icons-material/ArrowDownward";
 import ArrowDropDown from "@mui/icons-material/ArrowDropDown";
@@ -110,7 +110,7 @@ import RadioButtonChecked from "@mui/icons-material/RadioButtonChecked";
 import RadioButtonUnchecked from "@mui/icons-material/RadioButtonUnchecked";
 import Receipt from "@mui/icons-material/Receipt";
 import Refresh from "@mui/icons-material/Refresh";
-import RemoveCircleOutline from "@mui/icons-material/RemoveCircleOutline";
+import RemoveCircleOutlineOutlined from "@mui/icons-material/RemoveCircleOutlineOutlined";
 import Replay from "@mui/icons-material/Replay";
 import Save from "@mui/icons-material/Save";
 import School from "@mui/icons-material/School";
@@ -124,7 +124,7 @@ import Share from "@mui/icons-material/Share";
 import SignalCellularNoSim from "@mui/icons-material/SignalCellularNoSim";
 import SquareOutlined from "@mui/icons-material/SquareOutlined";
 import Star from "@mui/icons-material/Star";
-import StarOutline from "@mui/icons-material/StarOutline";
+import StarOutlineOutlined from "@mui/icons-material/StarOutlineOutlined";
 import Stop from "@mui/icons-material/Stop";
 import Storage from "@mui/icons-material/Storage";
 import SupportAgent from "@mui/icons-material/SupportAgent";
@@ -332,7 +332,7 @@ const iconComponentMap: Record<string, typeof SvgIcon | ReturnType<typeof rotate
     "actions.selectFiles": LibraryAdd,
     "actions.selectItems": LibraryAdd,
     "actions.send": Send,
-    "actions.setDefault": StarOutline,
+    "actions.setDefault": StarOutlineOutlined,
     "actions.setFavorite": Star,
     "actions.setIndex": FormatLineSpacing,
     "actions.share": GroupAdd,
@@ -360,8 +360,8 @@ const iconComponentMap: Record<string, typeof SvgIcon | ReturnType<typeof rotate
     "shapes.arrow.left": ChevronLeft,
     "shapes.dots.horizontal": MoreHoriz,
     "shapes.dots.vertical": MoreVert,
-    "shapes.addCircle": AddCircleOutline,
-    "shapes.removeCircle": RemoveCircleOutline,
+    "shapes.addCircle": AddCircleOutlineOutlined,
+    "shapes.removeCircle": RemoveCircleOutlineOutlined,
     "shapes.check": Check,
     "shapes.circle": Circle,
     "shapes.info": Info,

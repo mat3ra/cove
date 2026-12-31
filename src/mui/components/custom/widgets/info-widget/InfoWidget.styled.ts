@@ -1,7 +1,6 @@
-import { Theme } from "@mui/material/styles";
-import { styled } from "@mui/styles";
+import { styled } from "@mui/material/styles";
 
-export const InfoWidgetContainer = styled("div")(({ theme }: { theme: Theme }) => ({
+export const InfoWidgetContainer = styled("div")(({ theme }) => ({
     border: `1px solid ${theme.palette.border.dark}`,
     borderRadius: "4px",
     width: "100%",
@@ -11,7 +10,7 @@ export const InfoWidgetContainer = styled("div")(({ theme }: { theme: Theme }) =
     },
 }));
 
-export const Header = styled("div")(({ theme }: { theme: Theme }) => ({
+export const Header = styled("div")(({ theme }) => ({
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
@@ -27,6 +26,6 @@ export const Header = styled("div")(({ theme }: { theme: Theme }) => ({
     },
 }));
 
-export const Content = styled("div")(({ theme }: { theme: Theme }) => ({
+export const Content = styled("div")(({ theme }) => ({
     padding: theme.spacing(2),
 }));
