@@ -3,6 +3,7 @@ import {
     openByName,
     openPage,
     selectRow,
+    setMode,
     shouldShowAlert,
     shouldShowCount,
     shouldShowLastEvent,
@@ -55,6 +56,31 @@ describe("EntityExplorer: moving through sets", () => {
         cy.get('[data-tid="root"]').click();
         shouldShowCount("1–10 of 20");
         getBreadcrumbs().should("not.exist");
+    });
+});
+
+describe("EntityExplorer: choosing sets", () => {
+    beforeEach(() => {
+        openPage();
+        setMode("select-sets");
+    });
+
+    it("selects sets by their check marks, in any of them", () => {
+        selectRow("Archive");
+        selectRow("Oxides");
+        cy.get("#toolname-selectItems").click();
+        shouldShowLastEvent("Selected: set-archive, set-oxides");
+
+        openByName("Oxides");
+        selectRow("Perovskites");
+        cy.get("#toolname-selectItems").click();
+        shouldShowLastEvent("Selected: set-perovskites");
+    });
+
+    it("does not select an entity", () => {
+        getRow("Silicon").find('input[type="checkbox"]').should("be.disabled");
+        openByName("Silicon");
+        cy.get("#toolname-selectItems").should("be.disabled");
     });
 });
 

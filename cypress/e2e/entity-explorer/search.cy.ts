@@ -189,6 +189,29 @@ describe("EntityExplorer: advanced search", () => {
         shouldShowCount("1–10 of 18");
     });
 
+    it("searches numbers and texts in the elements of an array", () => {
+        openEditor();
+        choose("advanced-search-field", "density");
+        choose("advanced-search-operator", ">");
+        cy.get('[data-testid="advanced-search-value"]')
+            .last()
+            .should("have.attr", "type", "number");
+        typeValue("9");
+        apply();
+        // As texts, "9" is greater than all of these.
+        getRow("Indium phosphide").should("exist");
+        shouldShowCount("1–9 of 9");
+
+        openEditor();
+        choose("advanced-search-field", "symmetry");
+        choose("advanced-search-operator", "contains");
+        typeValue("p6");
+        apply();
+        getRow("Silicon").should("exist");
+        getRow("Germanium").should("not.exist");
+        shouldShowCount("1–9 of 9");
+    });
+
     it("applies a query written as text, and suggests the fields", () => {
         openEditor();
         typeQuery('{"form');

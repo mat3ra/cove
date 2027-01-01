@@ -159,7 +159,13 @@ export interface ExplorerSearchField {
     /** The field in the MongoDB selector. Default: the id. */
     field?: string;
     /** Default: "text". */
-    type?: "text" | "date" | "tags" | "boolean";
+    type?: "text" | "number" | "date" | "tags" | "boolean";
+    /**
+     * For an array of objects in `field`: the field to match in its elements that have `where`.
+     * @example
+     * { id: "volume", field: "properties", type: "number", element: { where: { name: "volume" }, field: "value" } }
+     */
+    element?: { where: Record<string, unknown>; field: string };
 }
 
 export interface ExplorerSearch {
@@ -311,7 +317,9 @@ export interface EntityExplorerProps<Entity extends object, EntitySet extends Ex
 
 export interface EntityExplorerSelectProps<Entity extends object, EntitySet extends ExplorerSet>
     extends SearchableListProps<Entity, EntitySet> {
-    /** Gets the ids of the chosen rows. */
+    /** What the user chooses, the other rows only show. Default: the entities. */
+    selects?: "entities" | "sets";
+    /** Gets the ids of the chosen rows, in the order they were chosen. */
     onSelect: (ids: string[]) => void | Promise<void>;
 }
 

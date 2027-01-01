@@ -42,6 +42,7 @@ export function PageSettings({
                 }}>
                 <ToggleButton value="full">Full</ToggleButton>
                 <ToggleButton value="select">Select</ToggleButton>
+                <ToggleButton value="select-sets">Select sets</ToggleButton>
                 <ToggleButton value="fixed">Fixed</ToggleButton>
                 <ToggleButton value="preview">Preview</ToggleButton>
             </ToggleButtonGroup>

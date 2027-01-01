@@ -7,6 +7,8 @@ export interface Material {
     /** Nobody may remove a public one. */
     isPublic: boolean;
     isDraft: boolean;
+    /** Each has the fields of its kind. */
+    properties: ({ name: "density"; value: number } | { name: "symmetry"; symbol: string })[];
     setId?: string;
 }
 
@@ -50,7 +52,7 @@ const SAMPLES: Sample[] = [
     ["Barium titanate", "BaTiO3", ["insulator", "bulk"], "set-perovskites"],
 ];
 
-/** One a day, from January 1, 2026. Every fourth is public, every seventh a draft. */
+/** One a day, from January 1, 2026. Every fourth is public, every seventh a draft. The density grows. */
 export const MATERIALS: Material[] = SAMPLES.map(([name, formula, tags, setId], index) => ({
     id: `material-${index + 1}`,
     name,
@@ -59,5 +61,9 @@ export const MATERIALS: Material[] = SAMPLES.map(([name, formula, tags, setId], 
     createdAt: new Date(Date.UTC(2026, 0, index + 1, 12)).toISOString(),
     isPublic: index % 4 === 0,
     isDraft: index % 7 === 6,
+    properties: [
+        { name: "density", value: index + 1 },
+        { name: "symmetry", symbol: index % 2 ? "Fm-3m" : "P6/mmm" },
+    ],
     setId,
 }));

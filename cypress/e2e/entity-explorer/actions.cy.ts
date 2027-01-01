@@ -143,16 +143,16 @@ describe("EntityExplorer: a choice", () => {
         setMode("select");
     });
 
-    it("gives the ids of the chosen rows, and has no actions", () => {
+    it("gives the ids of the rows in the order they were chosen, and has no actions", () => {
         getHeader("Name").should("exist");
         getHeader("Actions").should("not.exist");
         cy.get("#toolname-selectItems").should("be.disabled");
 
-        ["Silicon", "Graphene", "Aluminum", "Graphene"].forEach((name) => {
+        ["Aluminum", "Graphene", "Silicon", "Graphene"].forEach((name) => {
             getRow(name).find('[data-field="formula"]').click();
         });
         cy.get("#toolname-selectItems").click();
-        shouldShowLastEvent("Selected: material-1, material-5");
+        shouldShowLastEvent("Selected: material-5, material-1");
         cy.get("#toolname-selectItems").should("be.disabled");
     });
 

@@ -9,7 +9,7 @@ export function openPage() {
     shouldShowCount("1–10 of 20");
 }
 
-export const setMode = (mode: "full" | "select" | "fixed" | "preview") =>
+export const setMode = (mode: "full" | "select" | "select-sets" | "fixed" | "preview") =>
     cy.get(`button[value="${mode}"]`).click();
 
 /** A request takes 3 seconds then. */
