@@ -28,6 +28,10 @@ describe("EntityExplorer: rows and pages", () => {
         getRow("Silicon").within(() => {
             cy.get('[data-field="formula"]').should("have.text", "Si");
             cy.get('[data-field="tags"] .MuiChip-root').should("have.length", 2);
+            cy.get('[data-field="status"] [aria-label="Ready to be used"]').should(
+                "have.text",
+                "ready",
+            );
         });
         getHeader("Formula").should("exist");
         getHeader("ID").should("not.exist");
@@ -161,11 +165,12 @@ describe("EntityExplorer: less than everything", () => {
         shouldShowCount("11–20 of 20");
     });
 
-    it("shows only the rows in a preview, and opens the ones that are not sets", () => {
+    it("shows only the rows in a preview, and opens them", () => {
         setMode("preview");
 
         cy.get("#quick-search, #datagrid-toolbar, .MuiTablePagination-root").should("not.exist");
         openByName("Oxides");
+        shouldShowLastEvent("Opened the set: Oxides");
         openByName("Silicon");
         shouldShowLastEvent("Opened: Silicon");
         // The header and 5 rows.

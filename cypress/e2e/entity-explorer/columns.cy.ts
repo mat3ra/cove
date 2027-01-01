@@ -38,6 +38,16 @@ describe("EntityExplorer: columns", () => {
         getHeader("Formula").should("not.exist");
     });
 
+    it("pins a column to either side by default, on the right before the actions", () => {
+        cy.get(".MuiDataGrid-columnHeader--pinnedLeft").should("contain.text", "Name");
+        cy.get(".MuiDataGrid-columnHeader--pinnedRight").should((headers) => {
+            expect([...headers].map(({ dataset }) => dataset.field)).to.deep.equal([
+                "status",
+                "actions",
+            ]);
+        });
+    });
+
     it("forgets the columns that are not saved", () => {
         toggleColumns("Formula");
         getHeader("Formula").should("not.exist");

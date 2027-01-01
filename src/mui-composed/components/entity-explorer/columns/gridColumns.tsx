@@ -76,7 +76,7 @@ function toGridColumn<Entity extends object, EntitySet extends ExplorerSet>(
         title,
         sortBy,
         isHidden: _isHidden,
-        isPinned: _isPinned,
+        pinned: _pinned,
         value: _value,
         render: _render,
         set: _set,

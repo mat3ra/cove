@@ -81,8 +81,8 @@ export interface ExplorerColumn<Entity, EntitySet = ExplorerSet>
     fields?: string[];
     /** Off until the user turns it on. */
     isHidden?: boolean;
-    /** Pinned to the left until the user unpins it. */
-    isPinned?: boolean;
+    /** The side it is pinned to until the user unpins it. */
+    pinned?: "left" | "right";
     /** The cell of a set. Default: "-". */
     set?: ExplorerCell<EntitySet>;
     /** The cell of the ".." row, which leads out of the open set. Default: empty. */
@@ -327,4 +327,6 @@ export interface EntityExplorerPreviewProps<Entity extends object, EntitySet ext
         OpenEntityProps<Entity> {
     /** The height of this many rows. */
     rowCount: number;
+    /** A click on a set. */
+    onOpenSet?: (set: NoInfer<EntitySet>, event?: MouseEvent<HTMLElement>) => void;
 }

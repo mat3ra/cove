@@ -13,6 +13,7 @@ export function EntityExplorerPreview<Entity extends object, EntitySet extends E
     density,
     rowCount,
     onOpen,
+    onOpenSet,
 }: EntityExplorerPreviewProps<Entity, EntitySet>) {
     const gridColumns = useMemo(() => getGridColumns(columns), [columns]);
 
@@ -28,7 +29,9 @@ export function EntityExplorerPreview<Entity extends object, EntitySet extends E
             loading={isLoading}
             disableColumnMenu
             onRowClick={({ row }, event) => {
-                if (!row.isSet) {
+                if (row.isSet) {
+                    onOpenSet?.(row.entity, event);
+                } else {
                     onOpen?.(row.entity, event);
                 }
             }}

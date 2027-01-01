@@ -104,6 +104,7 @@ export function MaterialExplorer({ server, mode, onEvent }: MaterialExplorerProp
                 columns={PREVIEW_COLUMNS}
                 rowCount={PREVIEW_ROW_COUNT}
                 onOpen={open}
+                onOpenSet={({ name }) => onEvent(`Opened the set: ${name}`)}
             />
         ),
     };
