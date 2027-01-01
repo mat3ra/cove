@@ -11,18 +11,20 @@ interface SuggestionInterface {
     detail: string;
     type: string;
     info: string | null;
-    enum?: string[];
+    enum?: unknown[];
 }
 
-interface PropertyValueInterface {
-    type?: string;
+/// A JSON schema (`JSONSchema7` fits it) with the ids that ESSE adds.
+interface SchemaInterface {
+    type?: string | string[];
     description?: string;
     schemaId?: string;
-    enum?: string[];
-    properties?: Record<string, PropertyValueInterface>;
-    items?: PropertyValueInterface;
-    anyOf?: PropertyValueInterface[];
+    enum?: unknown[];
+    properties?: Record<string, SchemaInterface | boolean>;
+    items?: SchemaInterface | boolean | (SchemaInterface | boolean)[];
+    anyOf?: (SchemaInterface | boolean)[];
 }
+
 export function jsonCompletions(
     context: CompletionContext,
     completionsArray: Completion[],
@@ -64,7 +66,7 @@ export function jsonCompletions(
  * @param {Array} suggestions - Array of suggestions formed from schema fields.
  */
 export function getFieldsSuggestions(
-    schema: { properties?: Record<string, PropertyValueInterface> },
+    schema: Pick<SchemaInterface, "properties">,
     prefix: string,
     suggestions: SuggestionInterface[],
 ): SuggestionInterface[] {
@@ -75,7 +77,9 @@ export function getFieldsSuggestions(
         return [];
     }
 
-    Object.entries(properties).forEach(([key, value]: [string, PropertyValueInterface]) => {
+    Object.entries(properties).forEach(([key, value]) => {
+        if (typeof value === "boolean") return;
+
         const suggestion: SuggestionInterface = {
             label: `"${prefix}${key}"`,
             apply: `"${prefix}${key}": "#{1}"`,
@@ -103,12 +107,16 @@ export function getFieldsSuggestions(
             return getFieldsSuggestions(value, `${prefix}${key}.`, suggestions);
         }
 
-        if (value.type === "array" && value?.items) {
-            if (value.items?.schemaId)
+        if (
+            value.type === "array" &&
+            typeof value.items === "object" &&
+            !Array.isArray(value.items)
+        ) {
+            if (value.items.schemaId)
                 return getFieldsSuggestions(value.items, `${prefix}${key}.`, suggestions);
-            if (value.items?.anyOf)
+            if (value.items.anyOf)
                 return value.items.anyOf.forEach((item) => {
-                    if (!item.schemaId) return;
+                    if (typeof item === "boolean" || !item.schemaId) return;
                     return getFieldsSuggestions(item, `${prefix}${key}.`, suggestions);
                 });
         }
@@ -129,7 +137,7 @@ export function getFieldsSuggestions(
  * @property {string} detail - A description of the suggestion.
  * @property {string} type - The suggestion type.
  * @property {string} info - Additional information about the suggestion.
- * @property {string[]} [enum] - An array of enum values for the suggestion, if applicable.
+ * @property {unknown[]} [enum] - An array of enum values for the suggestion, if applicable.
  */
 export function combineByLabel(suggestions: SuggestionInterface[]): SuggestionInterface[] {
     const suggestionsByLabel: { [key: string]: SuggestionInterface } = {};

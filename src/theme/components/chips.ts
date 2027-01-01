@@ -1,20 +1,13 @@
-const chips = () => {
+import { Theme } from "@mui/material/styles";
+
+const chips = (): Theme["components"] => {
     return {
         MuiChip: {
-            variants: [
-                {
-                    props: { size: "medium" },
-                    style: {
-                        fontSize: "12px",
-                    },
+            styleOverrides: {
+                root: {
+                    fontSize: "12px",
                 },
-                {
-                    props: { size: "small" },
-                    style: {
-                        fontSize: "8px",
-                    },
-                },
-            ],
+            },
         },
     };
 };

@@ -39,6 +39,7 @@ import { AutocompleteTest } from "../theme/themeTest/inputs/Autocomplete";
 import { SelectTest } from "../theme/themeTest/inputs/Select";
 import { TextFieldTest } from "../theme/themeTest/inputs/TextField";
 import { TypographyTest } from "../theme/themeTest/typography/Typography";
+import EntityExplorerPage from "./entity-explorer/EntityExplorerPage";
 
 export type GalleryEntry = {
     category: string;
@@ -412,6 +413,12 @@ export const GALLERY: GalleryEntry[] = [
                 />
             </Stack>
         ),
+    },
+    {
+        category: "Composed",
+        name: "EntityExplorer",
+        source: "src/mui-composed/components/entity-explorer/EntityExplorer.tsx",
+        render: () => <EntityExplorerPage />,
     },
     {
         category: "Composed",

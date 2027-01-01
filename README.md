@@ -72,9 +72,26 @@ npm run lint:fix
 # compile the library
 npm run transpile
 
-# run tests
+# run tests: linter, transpile, browser tests
 npm run test
+
+# run only the browser tests, or open them in the Cypress app
+npm run test:e2e
+npm run test:e2e:open
 ```
+
+### Browser tests
+
+The Cypress tests in `cypress/e2e/<component>/*.cy.ts` use the component gallery like a user does. The
+page of `EntityExplorer` has its rows from a server that keeps them in memory
+(`src/standalone/entity-explorer`) and can be slow or fail. To try it by hand, run
+`npm run dev:standalone` and open http://localhost:5173/cove/#EntityExplorer.
+
+- `npm run test:e2e` starts the gallery and runs the tests in Chrome, two files at a time.
+- `npm run test:e2e:open` opens the Cypress app to run them one by one.
+
+Both use the gallery that is already running on port 5173, if there is one. They need Node 22 or newer.
+A test that needs something the page doesn't show: add it to the page first.
 
 ## Using Linter
 
